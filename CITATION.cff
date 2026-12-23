@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation below. This record also identifies the companion verification code."
+title: "The Sharp Square-Root Steinitz Constant for the Real Cube"
+type: software
+version: "1.0.0"
+date-released: "2026-12-24"
+authors:
+  - given-names: Qian
+    family-names: Peng
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+license: MIT
+keywords:
+  - Steinitz constant
+  - discrepancy theory
+  - vector balancing
+  - rearrangements
+abstract: >-
+  Finite diagnostic tests accompanying the proof that the Steinitz constant
+  of the real d-dimensional cube has order square root of d.
+preferred-citation:
+  type: unpublished
+  title: "The Sharp Square-Root Steinitz Constant for the Real Cube"
+  authors:
+    - given-names: Qian
+      family-names: Peng
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: "qianpeng@student.unimelb.edu.au"
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  date-released: "2026-12-24"
+  version: "1.0.0"
+  license: CC-BY-4.0
+  notes: "Preprint."

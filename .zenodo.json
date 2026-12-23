@@ -1,0 +1,27 @@
+{
+  "title": "The Sharp Square-Root Steinitz Constant for the Real Cube",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-24",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>Every finite family of vectors in the real cube [−1,1]<sup>d</sup> admits distinct times in (0,1) such that, for every t in [0,1], the sum of the vectors placed by time t differs from t times the total by at most C√d in maximum norm. The constant is absolute and independent of the length, the multiplicities and the precision of the entries. For zero total this gives an ordering with all partial sums bounded by C√d. A row-deleted Hadamard matrix gives a matching lower bound up to an absolute factor.</p><p>The proof decomposes the columns into groups with independently adjustable coefficients. A potential on nested subspaces bounds the total cost of changes in the conditional law of a signed coordinate. A single finite game combines the subdivisions, restricting the additional cost of interpolation to a small total rank near the boundaries.</p>",
+  "keywords": [
+    "Steinitz constant",
+    "real cube",
+    "vector balancing",
+    "discrepancy theory",
+    "rearrangements"
+  ]
+}
