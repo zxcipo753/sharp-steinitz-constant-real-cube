@@ -113,7 +113,7 @@ def log_bounds(x, terms=10):
 
 def check_entropy():
     assert log_bounds(Q(2))[0] > Q(1, 2)
-    # Direct moment expansion and relative entropy lower bound (1).
+    # Direct moment expansion and relative entropy lower bound.
     for _ in range(108):
         n = rng.randrange(2, 7)
         v = tuple(rng.randrange(-9, 10) for _ in range(n))
@@ -183,7 +183,7 @@ def check_delays():
             m = max(power2(-2*max(abs(s-k), abs(t-k)))*val
                     for (s, t), val in jnorm.items())
             ub = sum(power2(-abs(i-k))*b[i] for i in range(n))
-            # Equation (5), squared. J = ln(base) * jnorm.
+            # Squared delayed-increment bound with J = ln(base) * jnorm.
             assert m <= hi*(128*ub)**2
         lead = sum(dot(q[i], part) for (i, _), part in piece.items())
         lz, _ = log_bounds(z[-1])
@@ -1358,7 +1358,7 @@ def check_covar():
                     mgf += w*(1+u+u*u)  # exp(u) <= 1+u+u^2
                 assert mgf <= 1+16*s*s*sum(y*(1-y) for y in p)
                 stats["mgf examples"] += 1
-    # Badly correlated but unbiased choices can violate (20).
+    # Correlated unbiased choices can violate the exponential moment bound.
     # For n fair simultaneous Bernoulli entries and s=1/32, log E exp
     # is at least n/64-ln 2, strictly above 16*s^2*n/4.
     assert Q(256, 64)-1 > 16*Q(256, 4*32**2)
@@ -1434,7 +1434,7 @@ def check_shapes():
         assert 4*inv <= 65536
         assert (k+1)**8 <= 2**k*2**40
         a = 2**k
-        # (23): f^{-eta}(M f/h^2)^eta = (M/h^2)^eta.
+        # The scale factor cancels by f^{-eta}(M f/h^2)^eta = (M/h^2)^eta.
         for b in (0, k//3, k//2):
             h = 1 << b
             fM = a//(h*h)
@@ -1925,7 +1925,7 @@ def check_refinement():
             assert s > t
             t = s
         stats["tower checks"] += 1
-    # Exact finite sum and its geometric tail in (33).
+    # Exact partial sum and tail of the weighted dyadic series.
     for m in (1, 4, 8, 33):
         assert sum((b+2)*power2(-b) for b in range(m)) + (2*m+6)*power2(-m) == 6
 
@@ -2434,8 +2434,8 @@ def check_clocks():
                 assert logrel <= -l
         assert 128*h <= e+128
         stats["geometric clock sizes"] += 1
-    # Verify the factors in (49), both directions of the interaction
-    # kernel, and the strip-count estimate without using rounded logs.
+    # Check both directions of the interaction kernel and the strip count
+    # without rounding logarithms.
     for h in (1, 4, 8, 64):
         for k in (1, 2, 16, 32):
             for mid in (-11, 0, 29):
@@ -2670,7 +2670,7 @@ def check_deadlines():
         x = (1 if c >= 0 else -1)-c
         assert abs(x) <= 1 and abs(c+x) == 1
     assert Q(8, 3)-1 > 1
-    # No survival conditioning in (54) generally fails. The two
+    # Conditioning on survival matters in the charged tree. The two
     # live atoms cancel inside each prefix, the dead ones do not.
     law = [((i, j), 2, (j,), 1) for i, j in product((-1, 1), repeat=2)]
     law += [((i, 1), 1, (i,), 2) for i in (-1, 1)]
@@ -2985,7 +2985,7 @@ def check_schur():
                 assert quadratic(row, P) <= 2*dot(row, row)
             stats["pathwise energies"] += 1
     assert both > 0
-    # Dropping rows at the next step can ruin (63): each current
+    # Dropping rows at the next step can break the energy bound. Each current
     # label is cheaply corrected by the same final label. The last
     # diagonal of the sum of Gram matrices exceeds 2.
     n = 8
@@ -3080,7 +3080,7 @@ def check_posterior():
         assert changes <= 16*(1+log2up(d))
         assert cost1 <= 1 and cost2 <= 2*cost1+12
         stats["posterior families"] += 1
-    # The exponential test in (83), in base 2 and on an exact scaled grid.
+    # Weighted posterior tail test in base 2 on an exact scaled grid.
     # q depends on both the conditional mass and the squared row size.
     for L in (2, 4, 8, 16):
         for i in range(15):
@@ -3103,7 +3103,7 @@ def check_posterior():
 
 def check_records():
     # Exact block-covariance trace, including active second-derivative
-    # masks and the large-coefficient branch of (65).
+    # masks and the large-coefficient case.
     for n in (4, 8, 12):
         B = eye(n, Q(0))
         for i in range(n):
@@ -3486,7 +3486,7 @@ def check_compact_walk():
             stats["moment partitions"] += 1
     for t in range(64):
         assert power2(-2*t)*(1+2**t) <= 2*power2(-t)
-    # Geometric convergence on the levels in (87).
+    # Sum upper bounds for square roots of the dyadic level weights.
     for s in (0, 1, 5, 25):
         a = sum(rt_bounds(power2(-i))[1] for i in range(s+1))
         assert a < 4
@@ -3860,7 +3860,7 @@ def check_two_rates():
             stats["lift partial sums"] += d
     # The truncation is necessary at a single extreme entry.
     assert psi(10000, 10) <= 10000*10**2 < Q(10000**3, 3)
-    # Uniform bad-state union in (93), with log(2+N) in q.
+    # Union bound over the three walks and all N+1 states (Section 4.5).
     for N in (1, 10, 2**500):
         assert 3*(N+1) < (2+N)**10
 
@@ -4431,7 +4431,7 @@ def check_price_growth():
 
 
 def check_controller_recursion():
-    # Verify the power margins of (118)--(125) at very different caps,
+    # Check the auxiliary controller recursion at very different caps,
     # including a choice of explicit parameters dominating the logarithms.
     for d in (1, 8, 2**24, 10**6+3):
         for th in (Q(1), Q(1, 3), power2(-80)):
@@ -5468,8 +5468,8 @@ def check_multiscale_exponents():
     assert 60-365+161<-140 and 222-300<-30
     assert 23-30+R<1000 and 23-31<0
     assert 10022+23==10045
-    # Geometric tail from (155) is genuinely unbounded with increasing depth.
-    # One exit branch at each cell, continuation probability 3/4.
+    # Test the geometric tail of the restart depth with one exit branch
+    # at each cell and continuation probability 3/4.
     for depth in (10,80,200):
         z=Q(3,4)
         assert sum(z**i for i in range(depth))<=4
@@ -5486,7 +5486,7 @@ def check_multiscale_exponents():
 def check_successive_representations():
     # Exact extremal count on short lists in rank 2. An entry requests
     # one of three nonparallel directions, both directions, or only zero.
-    # Requiring a whole sublist also checks the hereditary part of (171).
+    # Recompute the representation counts on the low-count sublist.
     def span(mask):
         return 7 if mask & (mask-1) else mask
     def count(word,i):
@@ -6133,7 +6133,7 @@ def check_two_scale_gaps():
 
 
 def check_conditional_compression():
-    # Apply the two reverse saving filters of (176),(196). Keep the
+    # Apply two rounds of reverse ridge selection. Keep the
     # residuals explicitly, including a direction on which exact lifting
     # would use coefficients of size 2^80.
     for run in range(8):
@@ -6261,8 +6261,8 @@ def check_two_column_transfers():
                 assert dot(part,g)==sum(h*a*dot(v,g) for h,v,b,a in zip(gt,main,lam,loc) if not b)
                 stats["main and virtual repayment identities"]+=1
             assert all(abs(h)**2<=4*m*dot(c,c) for c,h in zip(tv(T),H))
-    # At different dates the scalar difference does not cancel on a cut
-    # in between. This invalidates use of the actual date in (198).
+    # At different dates the paired scalar terms fail to cancel
+    # on an intervening cut.
     assert Q(1)-Q(1)==0 and (1-0)!=0
 
 
@@ -6336,7 +6336,7 @@ def check_long_window_exponents():
         "conditional-search": 1-delay-(1+300+500+2000)*f,
         "entropy-sum": 1-h-(100+300+2*10000+2)*f,
         "auxiliary-transfer": Q(1,25)-(3*300+1000)*f,
-        # Divide (198) by the group price m A, leaving m^2.
+        # Dividing the direct scalar charge by the group price m A leaves m^2.
         "direct-scalar": (1000-100-2*300)*f,
         "sparse-boundary": (1000-1)*f,
         "large-batch": (300*root-100)*f,
@@ -6359,7 +6359,7 @@ def check_long_window_exponents():
     assert all(z>0 for z in margins.values())
     assert 100-2-7-1==90  # boundary cells are O(D^-90), not o(D^-90)
     stats["positive long-window exponent margins"]+=len(margins)
-    # At b=1/2 the accumulated term in (204) need not vanish.
+    # At b=1/2 the margin for the accumulated variation is negative.
     assert root-root-1101*f<0
     # At log D=d the virtual prefix saving fails for every delay power <1.
     assert (1+Q(1))/2>=1
@@ -6897,7 +6897,7 @@ def check_leverage_partitions():
         A=smat(outer(vec[0]),counts[0],outer(vec[1]),counts[1])
         assert [quadratic(x,inverse(A)) for x in vec]==[Q(1,n) for n in counts]
         stats["whole multiplicity leverage identities"]+=1
-    # Leaving out the tested column in (224) would give an unbounded score.
+    # Omitting the tested column from the Gram matrix can make leverage unbounded.
     assert quadratic((1,0),inverse(eye(2,power2(-50))))>1
 
 
@@ -6984,8 +6984,8 @@ def check_flag_carried_controls():
 
 
 def check_block_center_returns():
-    # All equalities in (229)-(231) with nonzero centers, unequal block
-    # lengths, endpoint and interior cuts. Renew the previous residual
+    # Check the block identities with nonzero centers, unequal lengths
+    # and both endpoint and interior cuts. Renew the previous residual
     # for several packets without restarting the signed walk.
     for d in (1,2,3):
         unit=[tuple(x) for x in eye(d)]
@@ -7807,7 +7807,7 @@ def check_discrete_mark_assignment():
             assert sum(a!=b for a,b in zip(active,active[1:]))==1
             stats["endpoint transitions"]+=1
         assert paths
-    # Geometric ranges in (261), including integer transitions.
+    # Sum the low-entropy weights on dyadic ranges.
     for h in range(1,10):
         total=sum(Q(2**(b+1)*h,(1+2**b)**4) for b in range(32))
         assert total<=3*h
@@ -7871,7 +7871,7 @@ def check_physical_filter_rotation():
 
 
 def check_recursive_compressions():
-    # Exact tests of (266) on rotated subspaces, including rank losses.
+    # Test trace powers of compressions onto rotated subspaces with rank loss.
     from math import log, exp
     r=Random(3901)
     def trpow(T,p):
@@ -8042,7 +8042,7 @@ def check_local_diagonal_prices():
                 L2=msum(L,outer(z),100)
                 assert s40price(H,u,L2)[0]<=gh+1.e-6
                 assert abs(s40price(K,u,L2)[0]-gk)<1.e-6
-            # Check (276) with nonnegative additional curvature and a competitor.
+            # Test the diagonal competitor at K in the proof of (22).
             def diag(v0):return [[x*(i==j) for j in range(n)] for i,x in enumerate(v0)]
             w=[x**1.25 for x in u]
             B=msum(L,diag([x/(1+log(x)/4)**2+tj for x,tj in zip(u,t)]))
@@ -9019,8 +9019,8 @@ def check_augmented_output_allowance():
 
 def check_window_ranks_and_meshes():
     r=Random(5101)
-    # Use smaller window sizes, but integral copies of the spacings
-    # of (326), including the constants when the width is 6000.
+    # Test the mesh exponents in (51) with reduced window widths.
+    # At width 6000 the offsets and boundary guards use the stated constants.
     for width,guard,unit in [(54,12,1),(300,24,2),(6000,1200,100)]:
         for trial in range(125):
             offset0=r.randrange(width)
@@ -9546,19 +9546,22 @@ def check_subtree_projection_return():
 
 
 def check_schedule_cost_decay():
-    # Simultaneous inequalities used at (327), (352) and (353).
+    # Class counts (52), interface costs (76) and boundary costs (77).
     for l in [16,17,31,100,10**3,10**4,10**6]:
         n=1+l
         assert 2*2400*3*n**24 < n**256
         b=Q(1,n**4)
-        assert (b**-2*(Q(1,n**256)+Q(1,n**4000))+b)*n<=Q(3,n**3)
+        boundary = n*(b**-2*(Q(1,n**256)+Q(1,n**4000))+b)
+        assert boundary == Q(1,n**247)+Q(1,n**3991)+Q(1,n**3)
+        assert boundary <= Q(3,n**3)
+        # Replacing the boundary rank fraction by one would charge n^9
+        # for the rank alone, exceeding the entire decaying allowance.
+        assert n*b**-2 == n**9 > Q(3,n**3)
         assert n**8*Q(1,n**4000)<=b
         if l>=10**4:
             assert n**128<=2**l
             assert 2**l>=n**12
         stats["summable class payments"]+=1
-    # Repetition of a full-rank charge in place of a thin edge fails.
-    assert (1+100)**8>(1+100)**(-0)
 
 
 def main():

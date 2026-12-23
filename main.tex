@@ -82,23 +82,26 @@ where $\pi$ runs through the permutations.
 
 \begin{corollary}\label{cor:sharp}
 There are absolute constants $c,C>0$ such that
-$c\sqrt d\le \Sd\le C\sqrt d$. For arbitrary totals there is an order
-in which every prefix of length $k$ differs from $k/n$ times the total
-by at most $2C\sqrt d$ in maximum norm.
+$c\sqrt d\le \Sd\le C\sqrt d$. For $n>0$ and arbitrary totals,
+there is an order in which every prefix of length $k$ differs from
+$k/n$ times the total by at most $2C\sqrt d$ in maximum norm.
 \end{corollary}
 
 \begin{proof}
 For zero total, sort the times in Theorem~\ref{thm:main}. For $n>0$
 and mean $\bar v$, use this conclusion on $(v_j-\bar v)/2$.
-For the lower bound take the largest power $m$ of two at most $d+1$.
+
+For the lower bound we use B\'ar\'any's deleted-row Hadamard
+construction~\cite[\S3]{Bar}. To cover every $d\ge1$, take the
+largest power $m$ of two at most $d+1$.
 The Sylvester matrices start at $(1)$ and pass from $H$ to
 $\left(\begin{smallmatrix}H&H\\H&-H\end{smallmatrix}\right)$.
 Inductively their first row is constant one and $H^\top H=HH^\top=mI$
 at order $m$. Delete the first row. The columns now sum to zero,
 and their Gram matrix is $mI-\one\one^\top$. Thus the sum over
 \emph{every} set of $m/2$ columns has squared Euclidean norm $m^2/4$.
-Its maximum norm is at least $m/(2\sqrt{m-1})$. Pad by zero rows
-and use $m>(d+1)/2$.
+Its maximum norm is at least $m/(2\sqrt{m-1})$. Padding with zero
+rows to dimension $d$ preserves this bound, and $m>(d+1)/2$.
 \end{proof}
 
 \subsection{Scope and earlier work}
@@ -108,7 +111,12 @@ rearrangements of series~\cite{St}. Grinberg and Sevast'yanov
 The norm matters even in dimension two, as illustrated by
 Banaszczyk's work on the planar constant~\cite{B87}. The connection
 between arranging vectors and scheduling is surveyed in~\cite{Sev}.
-For the real cube, the bound in our earlier paper~\cite{PW} was
+
+For the cube $B_\infty^d=[-1,1]^d$, B\'ar\'any~\cite[\S3]{Bar}
+posed the conjecture $S(B_\infty^d)=O(\sqrt d)$ and gave the
+Hadamard example above. Ambrus and Heck~\cite[p.~3]{AH} also
+record this expectation for the maximum norm immediately after
+their Euclidean Conjecture~5. Our earlier bound~\cite{PW} was
 $C\sqrt d\,\log^{3/2}(ed)$. Its treatment of multiplicities required
 scheduling selected types of vectors before expanding them into the
 original steps. Here we assign times to the original steps throughout.
@@ -120,11 +128,23 @@ Corollary~\ref{cor:sharp} resolve the dimension-only real-cube question
 for free-order reordering. They make no assertion of optimality at
 each fixed length. In the prescribed-order problem one must choose
 signs $\epsilon_i$ so that \emph{all} sums
-$\sum_{i\le k}\epsilon_i v_i$ are small in the given order. A transfer
-in the direction from signing to ordering will be useful locally.
-Our proof uses freedom to move the columns between time intervals.
-It gives no reverse transfer. The Euclidean questions have different
-input and output norms.
+$\sum_{i\le k}\epsilon_i v_i$ are small in the given order.
+
+For each fixed $\eta>0$ and sufficiently large $d$, Altschuler
+and Tikhomirov~\cite[Corollary~1.3]{AT} obtain signed prefixes of
+maximum norm $O_\eta(\sqrt d)$ for every fixed cube sequence of length
+\[
+ n\le \exp\!\left(\frac{c_\eta d}{\log^{2+\eta}(ed)}\right).
+\]
+For a zero-sum family, take a successful outcome of their online
+algorithm on an order minimizing the largest prefix norm. The
+signing-to-ordering transfer~\cite{Ch,BN} in Section~\ref{sec:split}
+then gives the same bound for rearrangement in this range.
+Our main advance is the $O(\sqrt d)$ upper bound for cube
+rearrangement with \emph{no restriction on the length}. The proof
+uses freedom to move columns between time intervals and gives no
+reverse transfer to prescribed-order signing. The Euclidean questions
+have different input and output norms.
 
 Several related ways of balancing vectors help locate the obstacle.
 Banaszczyk's Gaussian measure theorem~\cite{B98} concerns a signed
@@ -137,7 +157,9 @@ We will use a stationary walk adapted to the output coordinates,
 with a three-copy coupling from the online balancing method
 of~\cite{Aden,AT}. We also adapt Banaszczyk's subdivision argument
 for series in nuclear spaces~\cite{B90} to moving targets.
-We give the arguments used in the proof below.
+We prove the specialized estimates below, assuming standard
+finite-dimensional linear algebra, probability and analysis,
+including local Sobolev approximation in Section~\ref{sec:transport}.
 
 \subsection{Why one game suffices}\label{sec:overview}
 Consider a cut between two consecutive time intervals. Rounding the
@@ -305,8 +327,9 @@ probability vector $\mu$ on $\{\pm e_j:1\le j\le d\}$, where $e_j$
 are the coordinate unit vectors. This includes a random point mass.
 Write $m(\mu)=\sum_z\mu(z)z$. At a given stage take
 $\nu=\E[\mu\mid\text{preceding replies},J_h]$.
-Along stages with increasing histories and nonincreasing spacings
-these laws form a martingale, even if we remember all older nodes.
+Along a list of stages with increasing histories and nonincreasing
+spacings these laws form a martingale, even if we remember all
+earlier samples in that list.
 Indeed the older coarser nodes are generated from the present one
 without further use of the original data. For stopping times on a
 finite list this remains true by partitioning according to the value
@@ -776,13 +799,17 @@ the quadratic terms give
 $G_t=F-t^2\nabla h^\top(F'')^{-1}\nabla h/2+o(t^2)$ uniformly,
 since outside a fixed compact set the minimizer is zero.
 Comparison of second-order coefficients proves \eqn{variance}.
-Cutoff and smoothing give the same inequality for the locally
-Lipschitz functions of polynomial growth with polynomially bounded
-derivatives used here. Indeed Gaussian decay handles the cutoff
-error, and on compact sets convolution approximates the functions
-and their weak first derivatives in squared integral. At a corner
-of a scalar outer function one can use the larger of its one-sided
-slope magnitudes.
+For the locally Lipschitz functions used here, $h$ and its weak
+gradient have polynomial growth. Multiply $h$ by a smooth cutoff
+equal to one on $|y|_2\le R$, supported on $|y|_2\le 2R$, with
+gradient $O(R^{-1})$. For fixed $R$, standard local $W^{1,2}$
+approximation by convolution gives convergence of both the function
+and its weak gradient in $L^2$. The density and $(F'')^{-1}$ are
+bounded on compact sets. As $R\to\infty$, uniform convexity gives
+an integrable majorant $C(1+|y|_2)^k e^{-c|y|_2^2}$ for the weighted
+integrands, including the term from differentiating the cutoff.
+Thus \eqn{variance} passes to the limit. At a corner of a scalar
+outer function one can use the larger of its one-sided slope magnitudes.
 
 Use $|\nabla h|_F^2=\nabla h^\top(F'')^{-1}\nabla h$. If this is
 bounded by $b^2$, the centered variable has $L^q$ norm at most
@@ -1561,7 +1588,8 @@ mutual and endpoint separation at least $Q^{-C_0}/n$.
 \end{proposition}
 
 \subsection{Induction and reduction to a symmetric law}
-Fix $C_0=10^9$. In the last line of \eqn{prior} denote the numerator
+The empty list is immediate, so take $n>0$. Fix $C_0=10^9$.
+In the last line of \eqn{prior} denote the numerator
 allowed in the induction by $A(q)$. At rank zero take $e=0$.
 For bounded positive rank apply Lemma~\ref{lem:support} with the
 coordinates of \eqn{basis} at radius one immediately after the
@@ -1792,10 +1820,11 @@ convexity. We shall obtain this allowance for the final law of the
 game. The term involving $N$ will not be needed in the statement
 of the proposition.
 
-Use a finite collection of terminal laws $\mu$ closed under sign
-reversal. Test at all candidate marks, endpoints and mesh nodes,
-adjoining a grid of spacing less than $1/(10n)$. Take a strategy
-as in Section~\ref{sec:games}, with a choice of the control $c_i$
+Fix a nonempty finite family $\mathcal M$ of terminal laws $\mu$
+closed under sign reversal. Let $\mathcal T$ consist of all candidate
+marks, endpoints and mesh nodes, together with a grid of spacing
+less than $1/(10n)$. Identify one with zero for periodic tables.
+Take a strategy as in Section~\ref{sec:games}, with a choice of the control $c_i$
 after the first $i-1$ recorded replies. For a time $\tau$ and law
 $\mu$ the payoff is
 \begin{equation}\label{eq:allowance}
@@ -1807,12 +1836,13 @@ $\mu$ the payoff is
 \end{equation}
 Here $C_1$ is a sufficiently large absolute constant. The replies
 record the chosen marks and finite approximations to the tables
-$\eta_i$ on this time set. Use nets in the indicated norm balls,
-including zero. For fixed data choose their tolerances so that the
+$\eta_i$ on this time set. Include zero in each net and record
+zero itself at the origin in every table. For fixed data choose the
+net tolerances in the indicated norm balls so that the
 sum of the resulting errors after $VSY$ is at most $1/(100\sqrt d)$
 in maximum norm, uniformly on the time set.
 
-For a law on histories, times and terminal laws draw $J_i$ at spacing
+For a law $\rho$ on histories, times and terminal laws draw $J_i$ at spacing
 $h_i$ by Section~\ref{sec:hats}, abbreviating the spacing subscript
 by the stage index, and put $J_{m+1}=\tau$ for $m$ groups.
 At each stage prescribe $\nu_i=\E[\mu\mid J_i,\text{earlier replies}]$
@@ -1866,8 +1896,11 @@ can be used as reference, since the estimates for a single
 input need no choice of order. A zero quotient simply uses
 the zero representative.
 
-More precisely require a nearby witness table with the raw bound
-above, zero at zero, supported on the stated suffix. On an arc
+At the prefix ending with reply $i$, fix one exact witness table
+within net tolerance of the record. Use this same table for both
+variation and decomposition at all tested points and for every
+continuation of the prefix. It has the raw bound above, vanishes
+at zero and is supported on the stated suffix. On an arc
 subtract the signed sum of its recorded column jumps and bound the
 remaining change by the stated Lipschitz constant times arc length.
 Only comparisons on the finite time set are needed. At every point
@@ -1877,22 +1910,31 @@ centered prefix have their prescribed priors and bounded
 representatives for every comparison as in \eqn{projectprior}. The remaining
 current block is given by a combination of bounded one-norm of the
 group columns. The residual on later blocks has the raw bound
-$q^{200000}$. Use a fixed convention at a cut. These requirements
-involve only the replies and the prescribed laws. Every actual
-assignment above supplies such a witness for any controls.
-The estimates for representatives hold also at smaller ranks since
-the inductive assertion allows every comparison law.
+$q^{200000}$. Use a fixed convention at a cut. With the table and
+its decomposition fixed, only the representatives may vary with
+the comparison law, as allowed also by the induction hypothesis.
 
-For a law satisfying \eqn{consistent}, pass to the limit at each positive-mass
-history. The conditional laws converge at all positive-mass nodes.
+Let $\mathcal H_{\mathrm{adm}}(\rho)$ consist of the complete reply
+histories passing these tests at every prefix under the prescriptions
+from $\rho$. In Lemma~\ref{lem:game} take
+\[
+ D(\rho)=\mathcal H_{\mathrm{adm}}(\rho)\times\mathcal T\times\mathcal M .
+\]
+Thus every admissible history is tested at every time in $\mathcal T$
+against every law in $\mathcal M$. The tests on a history use only
+the replies and prescriptions. Actual assignments supply witnesses
+for any controls, so this product is nonempty.
+
+For a law satisfying \eqn{consistent}, pass to the limit at each
+positive-mass prefix using one positive-mass continuation.
+The conditional laws converge at all positive-mass nodes.
 Prescriptions at other nodes and witnesses have convergent
 subsequences by finite dimensional compactness. In particular
 $\widehat\Lambda$ is positive definite by \eqn{augmented} and the assumption
 on $K$. The existence of a representative satisfying the tests is
-closed for each comparison by compactness, and intersections of
-closed sets are closed. For a common history the same table can be
-chosen for all its continuations since the conditions use only that
-history. A nearest prescribed node tested at $J_{i+1}$ on a positive
+closed for each comparison by compactness. Intersect these closed
+conditions on the common table and decomposition over all comparison
+laws. A nearest prescribed node tested at $J_{i+1}$ on a positive
 atom has positive mass by the weight bound in Section~\ref{sec:hats}.
 Thus no prescription at a null node enters the estimate.
 
@@ -1977,8 +2019,9 @@ $ER=0$, \eqn{coefficients} and the raw additional rows in Section~\ref{sec:perio
 Indeed the normalized row errors cost at most $q^{1020}$ per
 group, and restoring $2\sqrt q\,\epsilon$, summing the groups
 and applying \eqn{basis} still costs less than one.
-Use \eqn{allowance} with both signs at the test time and at zero,
-where all replies vanish. By \eqn{residual} for the $E$ error the
+Use \eqn{allowance} on this same history with $\mu$ and its sign
+reversal at the test time and at zero, where the recorded tables
+vanish exactly. By \eqn{residual} for the $E$ error the
 actual quotient error $x$ satisfies
 \[
  |m(\mu)\cdot VSx|
@@ -2057,14 +2100,15 @@ Allow at most two classes of columns, of arbitrary sizes.
 In the extraction of Section~\ref{sec:trim} take the larger \emph{remaining}
 class, using all its remaining columns for that extraction
 and using all previously extracted groups from \emph{both}
-classes in $Y_+$. Break ties arbitrarily. The subsequent
-group from the same class has size at most $M^{-3/2}$
-times the previous one, by \eqn{design}, for sufficiently large $q$.
-The resulting groups need not be in decreasing order of
-their exact cardinalities. We will use as their size parameter
-$n_i$ the size of the remaining class \emph{just before} that
-extraction. These sizes are nonincreasing in extraction order.
-The group has cardinality between $(1-M^{-3/2})n_i$ and $n_i$.
+classes in $Y_+$. Break ties arbitrarily. From now on $n_i$
+denotes the size of the selected class \emph{before trimming}
+and $m_i$ the number of columns retained in group $i$.
+Thus $R_i$ has $m_i$ rows and $r_i$ columns, and $X_i$ and
+the block column $Z_{\cdot i}$ each have $m_i$ columns.
+By Section~\ref{sec:trim}, $(1-M^{-3/2})n_i\le m_i\le n_i$
+for large $q$. The next parameter in the same class is at
+most $M^{-3/2}n_i$. Across both classes the parameters are
+nonincreasing in extraction order, though the $m_i$ need not be.
 In increasing order of the parameters (reverse extraction
 order), \eqn{factor} holds, with ties kept in that order. In \eqn{coefficients}
 one may use $4\sqrt q\,P/n_i$ as the entry bound and
@@ -2080,9 +2124,11 @@ On the remaining list the identities hold with the \emph{same}
 matrices on its groups. Before collecting the groups into
 bands, coalesce each consecutive run of zero ranks separately
 by class, retaining the largest parameter in that class in
-the run. No positive rank is crossed, and every column keeps
-its old error and later coefficients. Each resulting group
-has cardinality between $n_i/2$ and $2n_i$, and the total
+the run. Place each coalesced group at the position of its
+retained parameter in reverse extraction order, keeping that
+order also for ties. No positive rank is crossed, and every
+column keeps its old error and later coefficients. Each resulting
+group has $n_i/2\le m_i\le 2n_i$, and the total
 number of groups is at most $3k+2$. The sum of the sizes of
 all groups with parameter at most $N$ is at most $4N$,
 also before coalescing. These claims follow by the geometric
@@ -2395,6 +2441,17 @@ is not used.
 
 \subsection{Rounding and ordering}\label{sec:largeorder}
 
+For both lists, and for the slow and fast parts of either list,
+use the \emph{whole} band quotient $H_a/H_e$ with $b=1$. Its rank
+satisfies
+\[
+ B\le s=\dim(H_a/H_e)\le k\le 2q\le 2d .
+\]
+Indeed \eqn{ranktree} bounds $k$, and $q=d$ at the root while
+\eqn{hierarchy} gives $q<d^{1/4}$ at every proper descendant.
+Thus $s\le 2b^6d$ even when the inputs in one part span only
+a proper subspace of the quotient.
+
 Use the endpoint assertion of Proposition~\ref{prop:local} for \eqn{half} on
 the actual $\widehat v_j$ modulo $H_e$ in $H_a$. Take the
 law prescribed at the nearest $h_a$ node, with the history
@@ -2420,19 +2477,10 @@ and four times the product of $p$ and the list size by
 M^{100}$. A single period has the exact list size.
 
 Apply Proposition~\ref{prop:local} inside each period for every centered
-prefix, with prior nearest the midpoint. The rank of the
-\emph{whole} band is used for both lists, including when
-a list has fewer available blocks. This is legitimate
-because the stationary estimate is for the given quotient,
-independently of the span of the columns. For the length
-check, every list used at a cut or in the interior has
-length at most $20M^{W+100}$, so its binary logarithm
-after adding two and rounding up is at most $L^{270}$.
-The rank is at least $B=L^{4000}$, which suffices.
-By the antichain bound preceding \eqn{classes}, $q\le2d$. More precisely, for
-an internal subdivision below the root $q<d^{1/4}$ by
-\eqn{hierarchy}, so $q\le d$ throughout. This verifies the
-ambient length condition of Proposition~\ref{prop:local}.
+prefix, with prior nearest the midpoint. Every list used at a cut
+or in the interior has length $N\le 20M^{W+100}$. Thus
+$\lceil\log_2(2+N)\rceil\le L^{270}\le(2+\log_2(2d))^{270}$.
+Since $s\ge B=L^{4000}$, we also have $L^{270}\le 2000s^{1/12}$.
 
 Place the ordered columns at nearly equal times as in
 Section~\ref{sec:interior}. For subsequent use we can keep a bounded
@@ -2700,10 +2748,18 @@ interval with the left endpoint excluded to allocate
 any marks at a grid node. As usual the error is zero
 at zero and one.
 
-The cell has at most $2nh_e+2T^{12}$ marks by \eqn{raw}.
-Consequently the new fast marks have spacing at least
-$T^{-18}/n$, including the margins to the cell ends,
-by $nh_e\ge T^{-2}$ and \eqn{hierarchy}. Together with the slow
+In a cell being refilled, the number $N$ of fast marks is at most
+$2nh_e+2T^{12}$ by \eqn{raw}. Put $r_{\rm fast}=\dim(H_f/H_g)$.
+For $N>0$ the spacing and both end margins after rescaling are at least
+\[
+ \begin{aligned}
+ \frac{h_e(2+r_{\rm fast})^{-C_0}}{N}
+ &\ge \frac1n\,\frac{(2+r_{\rm fast})^{-C_0}}{2+2T^{12}/(nh_e)}\\
+ &\ge \frac1n\,\frac{T^{-1}}{2+2T^{14}}\ge \frac{T^{-18}}n .
+ \end{aligned}
+\]
+Here $nh_e\ge T^{-2}$ and $(2+r_{\rm fast})^{C_0}\le T$ by
+$r_{\rm fast}\le k\le2q$ and \eqn{hierarchy}. Together with the slow
 marks there is a bounded number in any interval of length
 $T^{-20}/n$. This is true also for an unchanged or last
 band. Finally move each mark within $T^{-21}/n$ of its
@@ -2910,7 +2966,7 @@ the actual root discrepancy differs from
 only by net errors. In particular there will be a single
 subtraction at the root.
 
-Use a finite time set containing zero, the final candidate
+Use a finite time set $\mathcal T$ containing zero, the final candidate
 times, all time mesh points and, if needed, the points used
 for table comparisons. One can fix it independently of
 actions and laws. All sizes, group memberships and periods
@@ -2920,8 +2976,8 @@ The split of Section~\ref{sec:implement} is fixed. In \eqn{prior} take the
 finite sets of Section~\ref{sec:fill} over all possible cell lists.
 The last perturbations use a fixed grid. Include the
 finitely many possible times at all depths, and use zero
-for one on the circle. At the root one can also include a
-fixed grid of spacing at most $1/(2n)$ for root length $n$.
+for one on the circle. For root length $n>0$ one can also
+include a fixed grid of spacing at most $1/(2n)$.
 This convention suffices for \eqn{subtract} at all tested times.
 All the individual matrices and auxiliary data for the
 calls, apart from the varying profiles, are fixed.
@@ -2982,19 +3038,31 @@ separation argument.
   the finitely many tested times. The priors in all the
   estimates are those at the assigned entry mesh points,
   with the nearest-point rules already specified.
-\item For these tests allow a vector within net tolerance of
-  a recorded vector. Require comparisons on variation
-  up to twice that tolerance, in the indicated coefficient
-  norm. One may use a single nearby table satisfying the
-  exact tests as witness. Keep all response values zero
-  at the origin. Sets of witnesses are compact. In
-  particular representatives have bounded seminorm in
-  the enlarged space where this is a norm. Taking a
-  separate witness for each comparison law is harmless. For each law the condition is closed by compactness,
-  and one may intersect these closed conditions.
+\item At the reply prefix where a table is recorded, require one
+  exact witness table within net tolerance at all tested times.
+  Use it for both variation and decomposition throughout that
+  prefix's continuations. In particular \eqn{variation} holds
+  exactly for the witness, so differences of recorded values
+  incur at most twice the net tolerance. Both tables take the
+  value zero at the origin. Fix the decomposition at each test
+  point along with the table. Only the representatives may vary
+  with the comparison law. Their seminorm balls are compact in
+  the enlarged space. For each law, projecting out its representatives
+  thus leaves a closed condition on the common data. Intersect
+  these conditions over all comparison laws.
 \end{itemize}
 
-There is no equality to a control among these restrictions.
+For a law $\rho$ on full histories with terminal tests, let
+$\mathcal H_{\mathrm{adm}}(\rho)$ be the complete reply histories
+satisfying these restrictions at every prefix with the prescriptions
+from $\rho$ defined below. In Lemma~\ref{lem:game} we use
+\[
+ D(\rho)=\mathcal H_{\mathrm{adm}}(\rho)\times\mathcal T
+                 \times\{\pm e_1,\ldots,\pm e_d\}.
+\]
+Every time and signed coordinate is available after each such
+history, regardless of its mass under $\rho$. There is no equality
+to a control among the restrictions.
 We use \eqn{child} and \eqn{nodeidentity} solely to realize the replies. Sections~\ref{sec:large}--\ref{sec:small}
 give actual permissible replies to any control strategy
 with these prescriptions. Earlier marks entering the
@@ -3020,7 +3088,8 @@ For a law on the finite histories, $\tau$ and $Z_*$,
 draw dyadic nodes by the backwards periodic hats of
 Section~\ref{sec:hats}, starting at $\tau$ and taking all the used
 spacings from finest to coarsest. Denote a sample of
-spacing $h$ by $J_h$, putting $J_0=\tau$. The sampling
+spacing $h$ by $J_h$, putting $J_0=\tau$ and using one draw for
+each distinct spacing. The sampling
 is independent of all the other data given $\tau$.
 In particular \eqn{hats} identifies the result of an entire chain
 of enclosing interpolations with one sampling step.
@@ -3076,8 +3145,8 @@ additional conditioning used for estimates later.
 
 The following table records the information used by the comparisons.
 The last two rows have the same reply history at an internal
-boundary, even though they generally sample different points. The effective spacing at every stage is at least
-$h_*$ as in \eqn{samples}.
+boundary, even though they generally sample different points.
+The effective spacing is always at least $h_*$ by \eqn{samples}.
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
@@ -3091,7 +3160,39 @@ $Y_a$ & Before the next band & $U_e$\\
 \end{tabular}
 \end{center}
 For a last band both boundary points are $X$ with zero suffix.
-We use three properties of this sampling.
+
+\par\bigskip\noindent
+\begin{minipage}{\linewidth}
+\textbf{The order of disclosure.}
+Number four parent bands chronologically. The first has a child
+with two terminal bands, denoted by primes. The other three
+parent bands are terminal. Each row gives a separate list.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+List & Samples in order of disclosure\\
+\midrule
+Primary & $A_1\to
+  \underbrace{A'_1\to Y'_1\to A'_2\to Y'_2}_{\text{child in band 1}}
+  \to Y_1\to A_2\to Y_2\to A_3\to Y_3\to A_4\to Y_4$\\[3pt]
+Odd bands & $A_1\to P_1\to A_3\to P_3$\\
+Even bands & $A_2\to P_2\to A_4\to P_4$\\
+Delayed jumps & $A_1\to P_1\to P_2\to P_3\to P_4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $Y'_2=Y_1$ with the common end history described above,
+$Y_i=A_{i+1}$ for $i<4$, and $P_4=Y_4=X$. The filtration of
+each list retains the replies through the indicated stage and
+\emph{only the samples seen so far in that list}, with the final
+disclosure at the root. At an internal boundary we never pass
+from $P_a$ to $Y_a$ in a list. The former may reveal a finer
+point, so remembering it at $Y_a$ could change the conditional law.
+\end{minipage}
+\par\medskip
+
+Three properties justify these orders and their use.
 
 \begin{itemize}
 \item Along any sequence of stages with increasing histories
@@ -3101,15 +3202,14 @@ We use three properties of this sampling.
   point, the preceding coarser points are drawn by the
   kernel of Section~\ref{sec:hats} independently of all data and
   finer points. At coinciding spacings they are equal.
-\item The band entries and ends, with the child entry and
-  end stages inserted between them recursively, have
-  that ordering of spacings. This follows from \eqn{clipped}--\eqn{reassign}
-  at entry and the maximum in \eqn{samples} at the end. The
-  extra $P_a$ at an internal boundary is \emph{not} included
-  in this chain. In one node the $P_a$ in increasing
-  order of bands do form such a chain. Also for every
-  other band the pairs $(A_a,P_a)$, with both stages
-  kept, form such a chain by \eqn{meshes}.
+\item The primary order has nonincreasing spacings by
+  \eqn{clipped}--\eqn{reassign} at child entry and the maximum in
+  \eqn{samples} at child exit. For either parity, if band $i+1$
+  starts at $e$, band $i+2$ starts at or beyond $e+W$.
+  Its entry spacing is at most $M^{1000-e-W}\le s_e$
+  before taking the common maximum with $h_*$. Thus each
+  $P_i$ can precede $A_{i+2}$. On the delayed-jump list
+  the $s_e$ decrease by \eqn{meshes}, ending with disclosure of $X$.
 \item At $Y_a$ for a terminal error, or $P_a$ for \eqn{cell},
   each chosen nearest prior has conditional probability
   at least $1/3$ of being the sampled entry point, given
@@ -3126,21 +3226,18 @@ We use three properties of this sampling.
 The last fact also ensures positive conditioning mass at
 each relevant prescribed point of a positive atom in
 \eqn{consistent}. Thus on taking the limit of permissible histories
-the tests used at those points hold. One can choose
-witnesses at a given table using just its reply history
-and the relevant test point, since its restrictions
-do not refer to later replies. For example the entire
-nearby table for \eqn{variation} can be fixed at the completion
-of the band. In applying \eqn{consistent}, for a zero-mass nodal
-condition whose value might affect other entries of
-a witness table, take a convergent subsequence of these
-prescriptions on that history. The positive-mass entries
-are the actual conditional laws by continuity. The
-representative bounds for any comparison law pass to
-the limit as in Section~\ref{sec:prior}. If a prefix occurs in
-several atoms, one such choice suffices for all its
-later continuations, since only the common positive-mass
-conditions will be tested. The separation of recorded
+the tests used at those points hold. For each positive-mass prefix
+choose a positive-mass continuation and an approximating sequence
+from \eqn{consistent} for that atom. Pass to a joint subsequence
+for the table, its decompositions and any prescriptions at null
+nodes on this prefix. The positive-mass prescriptions converge to
+the actual conditional laws by continuity. The representative
+bounds pass to the limit as in Section~\ref{sec:prior}. Every prescribed
+point used by any other positive-mass continuation of the prefix
+also has positive mass under the same limiting law. Its prescription
+therefore has the same limit along the chosen sequence.
+This gives a single table at the prefix for all such continuations,
+including all differences in \eqn{variation}. The separation of recorded
 marks uses the records themselves. This supplies the
 needed consistency without an assumption of independence
 between the selected priors and the order.
@@ -3173,7 +3270,8 @@ $\|w\|_\Lambda\le 1+2\sqrt q\|Y\|_{\rm op}q^2 T$.
 This includes $U=0$. Write $N_{H_v}$ for the incoming
 whole space of node $v$ with the incoming data. This
 is finite for all functionals below the root. At the root
-we use it only at zero.
+$H_v=\R^d$, $V=I$ and $\Lambda=0$, so $N_{H_v}(z)=+\infty$
+for every $z\ne0$.
 
 Suppose a term $x$ is tested in $H_U/H_{U'}$,
 $U'\subseteq U$, with raw seminorm at most $T^{18}$,
@@ -3221,10 +3319,15 @@ space, use \eqn{individual} there with respect to $H_v,K$, adding
                           +N_K(m(\nu_{\rm out}))\big\}.
 \end{equation}
 Here $\nu_{\rm in},\nu_{\rm out}$ refer to the incoming
-and outgoing stages of this node. For this one term
-at the root take a fixed symmetric prior at the start.
-It costs at most $C d$ before the factor $1/\sqrt d$
-by \eqn{pricemax}, with zero in \eqn{return}.
+and outgoing stages of this node. At the root omit both
+endpoint terms in \eqn{return}. For the root $d_v$ alone,
+use a fixed symmetric prior in \eqn{one}. Its zero mean
+annuls the starting pairing. This is essential because the
+trivial initial history need not give a zero mean, and
+$N_{H_v}$ is infinite at any nonzero mean when $\Lambda=0$.
+The final correction vanishes because $K=0$.
+This test costs at most $Cd$ before the factor $1/\sqrt d$
+by \eqn{pricemax} and the bound on $\cE$.
 
 \subsection{A summation rule for different spaces}\label{sec:listsum}
 
@@ -3257,17 +3360,22 @@ with stopping endpoints, one has
         \{\Gamma_i(\nu_i)-\Gamma_j(\nu_i)
                            +\mathcal E(\nu_i,\nu_j)\}\le Cd .
 \end{equation}
-This is the argument of \eqn{filtration} without ranks. Indeed
-\eqn{lawchange} in its reverse form applies to
-$\Gamma_i-\Gamma_j$ by \eqn{decrease} and \eqn{tangent} on the output
-coordinates, for each pair realized. Pay the drop at
-the end law plus the forward entropy remainder. Insert
-$\Gamma_i(\nu_i)$ when estimating $\Gamma_i(\nu_j)$
-in expectation, using that $\Gamma_i$ is known at the
-start. The linear term vanishes. Including gaps in this
-argument makes the resulting differences telescope,
-and the entropy sum telescopes in expectation for the
-sampled martingale. This proves \eqn{summation} with the same
+Include the gaps as intervals and put $D_{ij}=\Gamma_i-\Gamma_j$.
+For each realized pair, \eqn{decrease} and \eqn{tangent} allow the
+reverse form of \eqn{lawchange}, giving
+$D_{ij}(\nu_i)\le C\{D_{ij}(\nu_j)+\cE(\nu_i,\nu_j)\}$.
+Keep the signs in the identity
+\[
+ D_{ij}(\nu_j)=\Gamma_i(\nu_i)-\Gamma_j(\nu_j)
+                      +\Gamma_i(\nu_j)-\Gamma_i(\nu_i).
+\]
+The first difference telescopes over consecutive endpoints.
+For the second, $\Gamma_i$ is known at $i$, so the linear term
+in \eqn{tangent} has conditional expectation zero. Its expected
+remainder is at most $C\E\cE(\nu_i,\nu_j)$. No knowledge of
+$\Gamma_j$ at $i$ is needed. The entropy remainders telescope
+in expectation as in \eqn{filtration}. Both totals are $O(d)$.
+Discarding the nonnegative gap costs proves \eqn{summation} with the same
 absolute constant for an arbitrarily long list. A
 fixed number of lists costs an absolute factor. No
 rank of any common ambient enlargement is involved.
@@ -3300,11 +3408,8 @@ We will use \eqn{summation} on the following lists.
   precision.
 \end{itemize}
 
-The two orders of information serve different purposes.
-At an internal boundary the action at spacing $s_e$ receives
-finer time information in the dual calculation than the next
-entry at $h_e$. Thus inserting that extra stage in the primary
-list could destroy the martingale property.
+These are the primary, alternating and delayed-jump orders of
+Section~\ref{sec:sampling}. Each replacement uses its own filtration.
 
 \subsection{Terminal and interface terms}\label{sec:terminal}
 
@@ -3406,9 +3511,9 @@ for band $i$.
    original $\delta_i$.
 \end{enumerate}
 
-A recorded net error may be charged separately as in
-Section~\ref{sec:actions}. In particular the same witness table at
-all stage points may be used. The second differences
+Charge the recorded net error separately as in
+Section~\ref{sec:actions}. Both differences use the same witness
+table fixed when band $i$ reported. The second differences
 summed over this node, inserted in its enlarged space
 with zero $K$ component, together have norm at most one
 in $\|\cdot\|_*$, by \eqn{augmented}, the bound on $SY$ and \eqn{hierarchy}.
@@ -3449,15 +3554,17 @@ output.
 
 \subsection{Absorbing all projection terms}\label{sec:absorb}
 
-In a node $v$ the second lines of \eqn{projection}, the estimates
-of $y_a$ and \eqn{return} have total expectation at most
+At node $v$ write $B_v=\sum_{\alpha\ {\rm at}\ v}\E\beta_\alpha$
+and, below the root, set
+\[
+ J_v=\E N_{H_v}(m(\nu_{\rm in}))+\E N_K(m(\nu_{\rm out})).
+\]
+At the root omit both endpoint terms and put $J_v=0$, as in
+Section~\ref{sec:projection}. The second lines of \eqn{projection},
+the estimates of $y_a$ and \eqn{return} have total expectation at most
 \begin{equation}\label{eq:charges}
- T^{40}\left(
-   \sum_{\alpha\ {\rm here}}\mathbb E\beta_\alpha
-    +\mathbb E N_{H_v}(m(\nu_{\rm in}))
-    +\mathbb E N_K(m(\nu_{\rm out}))\right).
+ T^{40}(B_v+J_v).
 \end{equation}
-At the root omit the two incoming and outgoing terms.
 For clarity, each ordinary projection charge of \eqn{projection}
 uses a starting or ending action on the indicated
 suffix, or a larger one at the same stage. For
@@ -3476,29 +3583,34 @@ raw sizes of \eqn{child}, \eqn{suffix}, and these counts.
 No price multiplier from \eqn{prior} occurs on a projection
 term.
 
-For a child of rank $r$, its incoming $N$ in \eqn{charges}
-is $N_{H_a}$ evaluated at the parent's band entry,
-and its final $N$ is $N_{H_e}$ at the parent's band
-end. Apply \eqn{suffix} at the parent. These stages have
-the appropriate controls, with the last suffix zero
-if there is no next band. The $N_K$ terms left at
-the parent are again bounded in expectation by its
-outgoing one. This proves inductively that after
-summing the entire subtree the cost is at most
+We claim that the projection cost of the subtree rooted at
+$v$ is at most
 \begin{equation}\label{eq:tree}
- \sum_{v'\ {\rm in\ subtree}}
-       T(q_{v'})^{90}\!\sum_{\alpha\ {\rm at}\ v'}\mathbb E\beta_\alpha
-   +T(q_v)^{60}\left(\mathbb E N_{H_v}(m(\nu_{\rm in}))
-                   +\mathbb E N_K(m(\nu_{\rm out}))\right).
+ \sum_{v'\ {\rm in\ subtree}} T(q_{v'})^{90} B_{v'}
+                      +T(q_v)^{60}J_v .
 \end{equation}
-Indeed each returning coefficient $T(r)^{60}$ is at
-most $q$ by \eqn{hierarchy}, and \eqn{suffix} costs at most $T^2$
-at the parent. Summing over the children and adding
-\eqn{charges} fits \eqn{tree}. In particular no inductive multiplication
-of the constants on the first line of \eqn{projection} is needed.
-At the root the last parentheses are zero with the
-stated convention. The negative control terms of
-Section~\ref{sec:sampling} pay the whole first sum of \eqn{tree}.
+For a node without children this follows from \eqn{charges}.
+For a child $w$ of $v$, the two terms of $J_w$ use $N_{H_a}$
+at the parent's band entry and $N_{H_e}$ at its end, with
+the same laws at the shared stages. Both suffixes have the
+corresponding controls, with zero suffix if there is no next
+band. By \eqn{suffix} and conditional Jensen at the parent,
+$J_w\le CT^2(B_v+\E N_K(m(\nu_{\rm out})))\le CT^2(B_v+J_v)$,
+where $T=T(q_v)$ and $q=q_v$. In the induction the charges to
+actions in proper subtrees keep their coefficients. Only the
+child endpoint terms return. There are at most $Cq$ children
+and $T(q_w)^{60}\le q$ by \eqn{hierarchy}, so
+\[
+ \begin{aligned}
+ T^{40}(B_v+J_v)+\sum_{w\ {\rm child}} T(q_w)^{60}J_w
+ &\le [T^{40}+Cq^2T^2](B_v+J_v)\\
+ &\le T^{90}B_v+T^{60}J_v .
+ \end{aligned}
+\]
+This proves \eqn{tree} without multiplying the first line of
+\eqn{projection} at successive ancestors. At the root $J_v=0$,
+and the negative control terms $-T(q_{v'})^{100}B_{v'}$ of
+Section~\ref{sec:sampling} pay the entire sum in \eqn{tree}.
 
 \section{Completion of the proof}\label{sec:finish}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -3537,21 +3649,60 @@ finite set, $C(d+1)^{12}$ is bounded by an absolute multiple of
 $\sqrt d$ there. This completes the proof for every finite length.
 \end{proof}
 
+\clearpage
 \section*{Scope of the finite checks}
 The proof of Theorem~\ref{thm:main} is analytic. The accompanying
-\texttt{verify.py} runs 138 finite diagnostic test suites. These
-include algebraic, combinatorial and numerical checks of intermediate
-identities. In particular, the tests exercise the two matrix
-annihilations, the sign of the correction for omitted columns, the
-interpolation of successive meshes, conditional optimization at
-the nodes, the subtraction at zero and the intervals of unresolved
-jumps. Some suites concern preliminary or related constructions.
-They do not certify the asymptotic quantifiers or the limiting
-choice of laws. No proof-assistant formalization is claimed.
+\texttt{verify.py} runs 138 finite diagnostic suites. The table
+identifies selected functions and the steps they test on examples.
+Many identities use integer or rational arithmetic. The optimized
+prices and some curvature estimates use floating-point tolerances.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Suite & Finite check & Location\\
+\midrule
+\texttt{check\_obstructions} & Half-sets of Hadamard columns & Corollary~\ref{cor:sharp}\\
+\texttt{check\_feasibility} & Sperner parity on triangles & Lemma~\ref{lem:game}\\
+\texttt{check\_common\_time\_meshes} & Hat composition and prior weights & \eqn{hats}, \eqn{samples}\\
+\texttt{check\_conditioned\_nodal\_payoff} & Scalar nodal minimization & \eqn{node}, \eqn{penalty}\\
+\addlinespace
+\texttt{check\_local\_diagonal\_prices} & Price variation and competitor & \eqn{tangent}--\eqn{lawchange}, \eqn{liftcost}\\
+\texttt{check\_walk} & All 27 coupling triples & \S\ref{sec:coupling}\\
+\texttt{check\_projected\_hessian} & Difference of restricted inverses & \eqn{derivative}\\
+\texttt{check\_profile\_transfer} & Ratios of profile increments & \eqn{transfer}--\eqn{transfererror}\\
+\texttt{check\_priority\_bisection} & Midpoint separation and discards & \S\ref{sec:discard}\\
+\texttt{check\_capped\_design\_trimming} & Reoptimization in two directions & \eqn{design}\\
+\texttt{check\_independent\_coefficient\_design} & $X=YZ+E$, $ZR=I$, $ER=0$ & \eqn{factor}\\
+\addlinespace
+\texttt{check\_augmented\_output\_allowance} & Correction on the later blocks & \eqn{projectprior}\\
+\texttt{check\_two\_class\_extractions} & Simulated sizes after trimming & \S\ref{sec:scales}\\
+\texttt{check\_window\_ranks\_and\_meshes} & Offsets and reduced windows & \S\ref{sec:windows}\\
+\texttt{check\_empirical\_repair} & Inversion at a cut & \eqn{empirical}--\eqn{half}\\
+\texttt{check\_clipped\_assignment\_profiles} & Sign of the omitted term & \eqn{clipping}\\
+\texttt{check\_grid\_replacement} & Interpolation inside a cell & \eqn{difference}--\eqn{cell}\\
+\addlinespace
+\texttt{check\_flat\_control\_identity} & One subtraction on a scalar chain & \eqn{nodeidentity}--\eqn{subtract}\\
+\texttt{check\_stopped\_drop\_identity} & Cancellation at stopping times & \eqn{summation}\\
+\texttt{check\_side\_disclosure\_lists} & Jump intervals, one mark per band & \S\ref{sec:jump}\\
+\texttt{check\_subtree\_projection\_return} & Dual radii and exponent margins & \eqn{suffix}, \eqn{tree}\\
+\texttt{check\_schedule\_cost\_decay} & Class costs at seven indices & \eqn{classes}, \eqn{interface}--\eqn{boundary}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Some suites concern preliminary or related constructions. The tests
+do not run the full game or certify the limiting choice of laws,
+the induction over arbitrary depth or the asymptotic quantifiers.
+No proof-assistant formalization is claimed.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
 
+\clearpage
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{Aden}
@@ -3562,6 +3713,10 @@ I.~Aden-Ali, \emph{Optimal online discrepancy minimization in linear time},
 D.~J. Altschuler and K.~Tikhomirov,
 \emph{Online Beck--Fiala down to logarithmic sparsity},
 \arxiv{2607.14238} (2026).
+
+\bibitem{AH}
+G.~Ambrus and R.~Heck, \doi{10.1112/mtk.70085}{A note on the Steinitz lemma},
+Mathematika \textbf{72} (2026), no.~2, e70085.
 
 \bibitem{B87}
 W.~Banaszczyk, \doi{10.1515/crll.1987.373.218}{The Steinitz constant of the plane},
@@ -3586,6 +3741,12 @@ their rearrangements}, Random Structures Algorithms \textbf{40}
 \bibitem{BN}
 N.~Bansal and A.~Nikolov, \emph{Discrepancy theory: An algorithmic
 and geometric perspective}, \arxiv{2608.00140} (2026).
+
+\bibitem{Bar}
+I.~B\'ar\'any, \doi{10.1007/978-3-540-85221-6_1}{On the Power of Linear Dependencies},
+in \emph{Building Bridges: Between Mathematics and Computer Science},
+Bolyai Soc. Math. Stud. \textbf{19}, Springer, Berlin, 2008
+(electronic publication 2010), 31--45.
 
 \bibitem{Ch}
 S.~Chobanyan, \doi{10.1007/978-1-4612-0253-0_1}{Convergence a.s. of
