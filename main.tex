@@ -5,7 +5,7 @@
 \definecolor{ink}{HTML}{173E55}
 \definecolor{sea}{HTML}{00605C}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
- pdftitle={The Sharp Square-Root Steinitz Constant for the Real Cube},
+ pdftitle={The Steinitz Constant of the Real Cube Has Order √d},
  pdfauthor={Qian Peng and Peiwei Wu},bookmarksnumbered=true]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
@@ -38,30 +38,34 @@
 \newcommand{\norminf}[1]{\lVert #1\rVert_\infty}
 \newcommand{\Sd}{S(\ell_\infty^d)}
 \newcommand{\eqn}[1]{\eqref{eq:#1}}
-\title{The Sharp Square-Root Steinitz Constant for the Real Cube}
+\title{The Steinitz Constant of the Real Cube Has Order $\sqrt d$}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 24, 2026}
+\date{December 24, 2026; expanded December 25, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove that the Steinitz constant of the real $d$-dimensional cube
-has order $\sqrt d$. More generally, one can place the members of any
-finite family in the cube at distinct times in the unit interval so
-that the sum observed by time $t$ stays within $C\sqrt d$ of $t$ times
-the total, in the maximum norm. The constant is independent of the
-length and the precision of the entries. We decompose the columns into
-groups with independently adjustable coefficients and compare partial
-assignments using a potential on nested subspaces. A single finite game
-combines all subdivisions. Only the ranks close to the boundaries of
-the groups require a second ordering estimate.
+Every finite zero-sum family in $[-1,1]^d$ can be ordered with
+all partial sums in $[-C\sqrt d,C\sqrt d]^d$ for an absolute $C$,
+matching B\'ar\'any's lower bound in order. For arbitrary total $v$,
+we choose distinct times in $(0,1)$ so the sum by $t$ stays within
+$C\sqrt d$ of $tv$ in maximum norm for all $t\in[0,1]$. A potential
+on nested subspaces controls all subdivisions in one finite game.
+
+For $n$ vectors, one cyclic order gives error $O(\min\{s,\sqrt{s\log(ed/s)}\})$
+from $(k/n)v$ on every interval of $k$ terms, where $0<k<n$
+and $s=\min\{k,n-k,d\}$. This is sharp even for arbitrary
+$k$-subsets. One zero-sum family witnesses sharpness for all
+$k$ if $n\le e^{cd}$, and any fixed lower constant forces $n\le e^{C d}$
+for such a family. The subadditivity test length for integer boxes
+is $d^{d/2}e^{O(d)}$.
 \end{abstract}
 
 \section{The tracking theorem}\label{sec:intro}
-Given a closed polygonal path whose steps lie in the unit cube,
-how small a cube about the origin can contain all its vertices after
-we permute the steps? A useful way to ask the question for a path with distinct
-endpoints is to prescribe the straight segment between them and to
-choose when each step is taken.
+Permute the steps of a closed polygonal path starting at the origin,
+each step in the unit cube. How small a cube about the origin can
+contain the resulting path? For a path with distinct endpoints,
+we choose the times of the steps to track the straight segment
+between them.
 
 \begin{theorem}\label{thm:main}
 There is an absolute constant $C$ such that for every integer $d\ge1$
@@ -90,6 +94,9 @@ $k/n$ times the total by at most $2C\sqrt d$ in maximum norm.
 \begin{proof}
 For zero total, sort the times in Theorem~\ref{thm:main}. For $n>0$
 and mean $\bar v$, use this conclusion on $(v_j-\bar v)/2$.
+Conversely, midpoint marks $(j-1/2)/n$ in a centered order
+add at most $\norminf{\bar v}/2$ to its error, since the count
+by $t$ differs from $nt$ by at most $1/2$.
 
 For the lower bound we use B\'ar\'any's deleted-row Hadamard
 construction~\cite[\S3]{Bar}. To cover every $d\ge1$, take the
@@ -102,6 +109,7 @@ and their Gram matrix is $mI-\one\one^\top$. Thus the sum over
 \emph{every} set of $m/2$ columns has squared Euclidean norm $m^2/4$.
 Its maximum norm is at least $m/(2\sqrt{m-1})$. Padding with zero
 rows to dimension $d$ preserves this bound, and $m>(d+1)/2$.
+In particular the lower bound is at least $\sqrt{d+1}/(2\sqrt2)$.
 \end{proof}
 
 \subsection{Scope and earlier work}
@@ -121,30 +129,41 @@ $C\sqrt d\,\log^{3/2}(ed)$. Its treatment of multiplicities required
 scheduling selected types of vectors before expanding them into the
 original steps. Here we assign times to the original steps throughout.
 
-Bansal and Nikolov~\cite[\S1.4, Problem~3]{BN} ask for tight bounds in
-the dimension and length for reordering and for signed prefixes,
-in the cube and in Euclidean space. Theorem~\ref{thm:main} and
-Corollary~\ref{cor:sharp} resolve the dimension-only real-cube question
-for free-order reordering. They make no assertion of optimality at
-each fixed length. In the prescribed-order problem one must choose
-signs $\epsilon_i$ so that \emph{all} sums
-$\sum_{i\le k}\epsilon_i v_i$ are small in the given order.
+Ambrus, B\'ar\'any and Grinberg~\cite{ABG} proved that for any
+prescribed cardinality a zero-sum family in the cube has a subset
+of that size with sum of maximum norm $O(\sqrt d)$. Their path
+through such subsets permits deletions. As they point out in
+Remark~4, an ordering requires an \emph{increasing} chain.
+In Section~\ref{sec:intervals} one order controls all cyclic
+intervals. One example gives matching lower bounds for all
+subsets at exponentially many prescribed sizes.
+Section~\ref{sec:box} treats subsums in the unit cube and
+subadditivity on integer boxes. In both problems the number of
+terms needed is $d^{d/2}e^{O(d)}$.
 
-For each fixed $\eta>0$ and sufficiently large $d$, Altschuler
-and Tikhomirov~\cite[Corollary~1.3]{AT} obtain signed prefixes of
-maximum norm $O_\eta(\sqrt d)$ for every fixed cube sequence of length
-\[
- n\le \exp\!\left(\frac{c_\eta d}{\log^{2+\eta}(ed)}\right).
-\]
-For a zero-sum family, take a successful outcome of their online
-algorithm on an order minimizing the largest prefix norm. The
-signing-to-ordering transfer~\cite{Ch,BN} in Section~\ref{sec:split}
-then gives the same bound for rearrangement in this range.
-Our main advance is the $O(\sqrt d)$ upper bound for cube
-rearrangement with \emph{no restriction on the length}. The proof
-uses freedom to move columns between time intervals and gives no
-reverse transfer to prescribed-order signing. The Euclidean questions
-have different input and output norms.
+Bansal and Nikolov~\cite[\S1.4, Problem~3]{BN} ask for tight bounds
+in both the dimension and the length for reordering and for signed
+prefixes, in the cube and in Euclidean space.
+Theorem~\ref{thm:intervals} answers the free-order cube part of
+that question. The new ingredient for long lists is the uniform
+upper bound of Theorem~\ref{thm:main}. For short intervals we
+combine it with Spencer's discrepancy bound~\cite{Sp}.
+
+In the prescribed-order problem one chooses signs $\epsilon_i$ to
+control all sums $\sum_{i\le k}\epsilon_i v_i$ in the given order.
+For any fixed $\eta>0$ and sufficiently large $d$, Altschuler and
+Tikhomirov~\cite[Corollary~1.3]{AT} obtain maximum norm
+$O_\eta(\sqrt d)$ for every fixed cube sequence of length at most
+$\exp(c_\eta d/\log^{2+\eta}(ed))$. Hmadi~\cite[Corollary~3.6]{Hm}
+extends the range to $\exp(cd/\log^2(ed))$ with absolute constants.
+For a zero-sum family apply a successful signing to an order
+minimizing the largest prefix norm. The signing-to-ordering
+argument~\cite{Ch,BN} in Section~\ref{sec:split} gives the same
+bound for reordering in this range. Our construction moves columns
+between intervals and gives no reverse transfer to prescribed-order
+signing. The Euclidean bounds of~\cite[Theorems~1.1 and~1.2]{Euclid}
+use Euclidean unit inputs. Scaling a cube vector to meet that
+hypothesis may cost a factor $\sqrt d$.
 
 Several related ways of balancing vectors help locate the obstacle.
 Banaszczyk's Gaussian measure theorem~\cite{B98} concerns a signed
@@ -152,8 +171,7 @@ endpoint for Euclidean inputs. His signed-series work~\cite{B12}
 gives Euclidean prefix bounds of order $\sqrt d+\sqrt{\log(n+1)}$.
 Nikolov~\cite{Nik} obtained constant one in the vector coloring
 relaxation of the Koml\'os problem, in which unit vectors serve as
-colors. A cube column may itself have Euclidean length $\sqrt d$.
-We will use a stationary walk adapted to the output coordinates,
+colors. We will use a stationary walk adapted to the output coordinates,
 with a three-copy coupling from the online balancing method
 of~\cite{Aden,AT}. We also adapt Banaszczyk's subdivision argument
 for series in nuclear spaces~\cite{B90} to moving targets.
@@ -180,6 +198,17 @@ a difference of two values of a subspace potential, and the cost of
 changing the conditional law. These quantities can be added along
 a filtration. The first two depend only on the spaces and the law at entry.
 Linear controls on later columns pay for the component in $K$.
+
+One can see the role of the game already with two successive
+quotients $H/K$ and $K/L$. A rounding on the first need only
+supply a good representative modulo $K$. The difference between
+the actual error and that representative lies in $K$. At the
+intermediate stage, minimizing over a ball of corrections in $K$
+subtracts its radius times the dual norm of the conditional test
+there. This pays for the difference. The second rounding is then
+tested with its original coefficient. Repeating this argument
+requires a common choice of tests and an order in which their
+conditional laws form a martingale.
 
 \begin{itemize}
 \item Sections~\ref{sec:games}--\ref{sec:short} establish the finite
@@ -210,6 +239,7 @@ at most two. Constants $c,C$ may change from line to line. The very
 large fixed powers in the construction are used only to separate
 scales. No limiting assumption on the length accompanies them.
 
+\clearpage
 \tableofcontents
 
 \section{Finite games and interpolation}\label{sec:games}
@@ -220,10 +250,10 @@ against the controller. We first give a finite way to handle this
 dependence.
 
 \subsection{Separation and a choice of tests}\label{sec:separation}
-Let $\Omega$ be a finite set of full reply histories with a terminal
+Let $\Omega$ be a nonempty finite set of full reply histories with a terminal
 test attached to each. The controller has a variable in a compact
-convex set at each preceding history. Write $B$ for the product of
-these sets. A complete choice $x\in B$ is a strategy. For fixed
+convex set at each preceding history. We assume that their product
+$B$ is nonempty. A complete choice $x\in B$ is a strategy. For fixed
 $\omega\in\Omega$ the payoff $p_\omega(x)$ is affine and continuous.
 For a probability vector $\rho$ on $\Omega$ put
 $F(\rho)=\min_{x\in B}\sum_\omega\rho_\omega p_\omega(x)$.
@@ -242,7 +272,8 @@ are nonnegative by downward closure. Normalizing their sum to one
 gives the required law. The other inequality follows by averaging.
 
 \begin{lemma}[Consistent tests]\label{lem:game}
-For each $\rho$ let $D(\rho)$ be a nonempty subset of $\Omega$
+Assume $\Omega$ and $B$ are nonempty. For each $\rho$ let
+$D(\rho)$ be a nonempty subset of $\Omega$
 chosen independently of $x$. Set
 $K_\omega=\overline{\{\rho:\omega\in D(\rho)\}}$ in the simplex.
 Suppose $F(\rho)\le R$ whenever
@@ -253,6 +284,9 @@ For each $\delta>0$ there are $\rho$ and a strategy with
 $p_\omega(x)\le R+\delta$ for every $\omega\in D(\rho)$.
 \end{lemma}
 \begin{proof}
+The issue is that optimizing over the selected face can give a
+discontinuous response to a change of law. We penalize distance to
+admissibility before optimizing over the whole simplex.
 Let $d_\omega$ be distance to $K_\omega$, taken to be one if it is
 empty. For $n\ge1$ consider the map that sends $\rho$ to the maximizer
 $\sigma$ of
@@ -436,8 +470,10 @@ on $u_j>1$ and, uniformly in the subspace and matrix,
 \end{equation}
 The remainder estimate also holds down to $v_j=1$. In particular
 $\Delta_\Lambda(H,K;\mu)\le C(\Delta_\Lambda(H,K;\nu)+\cE(\nu,\mu))$.
-The reverse comparison holds with the same forward remainder
-$\cE(\nu,\mu)$.
+The reverse comparison uses the same forward remainder, namely
+$\Delta_\Lambda(H,K;\nu)\le C(\Delta_\Lambda(H,K;\mu)+\cE(\nu,\mu))$.
+This direction will allow $K$ to be chosen at the end of a
+stopped interval.
 \end{lemma}
 \begin{proof}
 For a minimizer let $P=P(H,B)$. Differentiating the inverse
@@ -508,24 +544,26 @@ We will also need the following consequence, for any two laws.
  \Delta_\Lambda(H,K;\mu)
        \le C\{\Delta_\Lambda(H,K;\nu)+\mathcal E(\nu,\mu)\}.
 \end{equation}
-Set $F=G_\Lambda(H)-G_\Lambda(K)\ge0$. For a displacement
-$h=v-u$ in the unsigned variables, $u,v\ge2$, keep first the
-part $h_0$ on $|h_j|\le u_j/2$. At $u-h_0$ use nonnegativity
-and the upper bound on the remainder for $F$ to obtain
-$\nabla F(u)\cdot h_0\le F(u)+C\sum_j D_\phi(u_j,v_j)$.
-Indeed the two remainders in opposite directions on this
-range are comparable by the formula for $\phi''$. On the
-other coordinates $D_\phi(u_j,v_j)\ge c|h_j|/g(u_j)^2$ by
-integrating on the first part of length $u_j/4$ starting
-from $u_j$. Use the gradient bound and expand $F(v)$ at $u$.
-This proves \eqn{lawchange}. We can also pay the drop at
-$\nu$ by the drop at $\mu$ with the \emph{same} remainder
-$\mathcal E(\nu,\mu)$. Redefine $h_0$ by retaining just $|h_j|\le u_j/4$ and use nonnegativity
-at $u+2h_0$ to get
-$\nabla F(u)\cdot h_0\ge-F(u)/2-C\sum_jD_\phi(u_j,v_j)$.
-On the complement use the gradient bound and integrate on
-the first part of length $u_j/8$. The lower remainder bound
-at $u$ now gives $F(u)/2\le F(v)+C\sum_jD_\phi(u_j,v_j)$.
+Set $F=G_\Lambda(H)-G_\Lambda(K)\ge0$ and $h=v-u$ for the
+unsigned variables $u,v\ge2$. Write $D=\sum_jD_\phi(u_j,v_j)$.
+Keep just the coordinates with $|h_j|\le u_j/4$ in $h_0$,
+setting the others to zero. Both $u-h_0$ and $u+2h_0$ lie in
+the domain $[1,\infty)^d$. On these short segments $\phi''$
+is comparable to its initial value, so the remainders of $F$
+are $O(D)$. Nonnegativity at the two points gives
+\[
+ -\tfrac12 F(u)-CD\le\nabla F(u)\cdot h_0\le F(u)+CD .
+\]
+On every discarded coordinate, integrate over the first length
+$u_j/8$ in the direction of $h_j$ to get
+$D_\phi(u_j,v_j)\ge c|h_j|/g(u_j)^2$. The gradient bound thus
+permits replacing $h_0$ by $h$ at cost $O(D)$. Expanding at $u$
+gives both comparisons at once,
+\[
+ \tfrac12 F(u)-CD\le F(v)\le 2F(u)+CD.
+\]
+Here $D\le 2\cE(\nu,\mu)$, with the arguments in this order
+on both sides.
 \end{proof}
 
 \subsection{Additional linear coordinates}\label{sec:output}
@@ -1265,8 +1303,8 @@ The $\gamma_l$ vanish at both ends. Suppose
                     \sum_l(4l)^{24}c_l\le10^{-9}
 \end{equation}
 on every positive length interval. Then \eqn{rows} holds with an
-absolute constant. The same tests work on \emph{any} sublist,
-keeping the functions and the original $m_l$. In particular
+absolute constant. For \emph{each} sublist one can choose marks afresh with the same
+bounds, keeping the functions and the original $m_l$. In particular
 one may take
 \begin{equation}\label{eq:oscillation}
  c_l=\max\{\mathrm{Lip}(\gamma_l),
@@ -1589,8 +1627,10 @@ mutual and endpoint separation at least $Q^{-C_0}/n$.
 
 \subsection{Induction and reduction to a symmetric law}
 The empty list is immediate, so take $n>0$. Fix $C_0=10^9$.
-In the last line of \eqn{prior} denote the numerator
-allowed in the induction by $A(q)$. At rank zero take $e=0$.
+Write $A(q)$ for a sufficient factor in place of $C^{1+\log^*Q}$
+in \eqn{prior}. We bound it after deriving the recursion.
+At rank zero take $e=0$ and use Lemma~\ref{lem:support} for the rows
+and the choice of marks.
 For bounded positive rank apply Lemma~\ref{lem:support} with the
 coordinates of \eqn{basis} at radius one immediately after the
 count, shifting the prescribed rows. The lift by $S$ has norm at
@@ -1896,6 +1936,11 @@ can be used as reference, since the estimates for a single
 input need no choice of order. A zero quotient simply uses
 the zero representative.
 
+The raw bound $|x|_2\le q^{200000}$ is part of the test on each
+of these terms. It controls the pairing with the starting mean
+even when only a quotient estimate is available for the difference
+of means.
+
 At the prefix ending with reply $i$, fix one exact witness table
 within net tolerance of the record. Use this same table for both
 variation and decomposition at all tested points and for every
@@ -1950,7 +1995,9 @@ $N$-value is at most $N(M_{i+1})+N(m(\lambda))$.
 For each nonnegative cost involving the chosen $\lambda$, pass to
 the sampled law $\nu_i$ at expense of a factor three, as proved
 in Section~\ref{sec:hats}. For the bounded combinations take
-$\lambda=\nu_i$ directly. For zero current rank use the end
+$\lambda=\nu_i$ directly. In this case the identity splitting
+off the starting mean is pointwise in the entry sample, after
+conditioning the table pairing at $J_{i+1}$. For zero current rank use the end
 projection alone. Apply \eqn{filtration} with \eqn{cost} along the enlarged
 flag, using \eqn{augmented} at its ends. Conditional Jensen gives
 $\E N(M_i)\le N_0$. Since $m\le4q+1$, we have
@@ -2048,10 +2095,11 @@ seminorm and auxiliary bounds fit the fixed $C_0$. In fact, even after summing, 
 implemented action changes and
 the allowance for $N$ are bounded by $q^{2\cdot10^7}$
 for large $q$, including the raw lift by $S Y$.
-The preceding proof gives $A(q)\le C_2 A_*$, with the
+We may take $A(q)=C_2 A_*$ above the fixed threshold, with the
 number of lists included in the absolute $C_2$. Since
-$R(R(q))\le\log_2 q$ eventually, the number of steps
-is at most $2\log^*q+O(1)$. This proves \eqn{prior}.
+$R(R(q))\le\log_2 q$ eventually, every chain of recursive calls
+has at most $2\log^*q+O(1)$ steps. Thus $A(q)\le C^{1+\log^*Q}$
+after enlarging $C$, proving \eqn{prior}.
 \hfill$\square$
 
 \section{Bands of groups and the rank budget}\label{sec:bands}
@@ -2656,10 +2704,10 @@ error norm at most
 \end{equation}
 by \eqn{clipped}. In particular \eqn{reassign} has negligible effect on
 $E^0$ since $ER=0$. On other normalized rows it costs at
-most $T^5$ by the one-norm estimate. These bounds also
-apply to omission of all columns of any one block. In the
-case $h_a<1$ the inequality $n_i\lambda_a\ge M^{600}$
-prevents omission of a whole positive group.
+most $T^5$ by the one-norm estimate. Only columns in $F$
+are omitted. Any primitive group entirely in $F$ has rank
+zero, since for a positive group we would have
+$m_i\lambda_a\ge M^{600}/2>m_F\lambda_a$.
 
 In current coordinates the sum of the two assignments,
 tested at any time $x$ against $\widetilde q$, equals
@@ -2825,14 +2873,15 @@ bounds, using $T^{14}j^{12}$ for the auxiliary rows.
 
 There is a further useful variation bound. At a nonfinal
 band the jumps of \eqn{difference} are at the final marks and each
-is one column. The continuous part is Lipschitz, on the
-circle, with constant at most
+is one column. On any oriented arc of the circle, subtract
+the signed sum of the jumps crossed from the increment of
+the table, using right-continuous values at both ends.
+The coefficient norm of the remainder is at most the arc
+length times
 \begin{equation}\label{eq:variation}
- T^{15}(n+1/h_e)
+ T^{15}(n+1/h_e).
 \end{equation}
-in coefficient norm. More precisely on an arc subtract
-the signed sum of the jumps before applying this bound.
-It follows from \eqn{slopes}, the bound on column lengths and
+This follows from \eqn{slopes}, the bound on column lengths and
 \eqn{raw} for the interpolated part. Endpoints of the time
 interval have the same table value.
 
@@ -3518,7 +3567,10 @@ summed over this node, inserted in its enlarged space
 with zero $K$ component, together have norm at most one
 in $\|\cdot\|_*$, by \eqn{augmented}, the bound on $SY$ and \eqn{hierarchy}.
 Use a single \eqn{individual} from the first entry of this node
-to its end on this sum, which is known at that end.
+to its end on this sum. The delayed-jump filtration retains the
+stopped samples $P_{\sigma_i}$, so the sum is known at the end.
+By Section~\ref{sec:listsum} these samples do not change the
+conditional law there.
 
 For the first differences start their comparisons at
 stage $\max(0,i-2)$ of the sequence and end at
@@ -3533,6 +3585,10 @@ tiny coefficient error is also a bounded input there.
 Use \eqn{individual} with the sampled starting law. No prior had
 to be specified for this difference in constructing
 the order.
+
+The shift by two stages is needed here. Stage $i-1$ may already
+have dropped the first $1200$ bins of band $i$ from its control.
+The control at stage $\max(0,i-2)$ still contains all of them.
 
 The intervals $[\max(0,i-2),\sigma_i)$ have bounded
 overlap. At a stage $j>0$ among $i\le j$ with
@@ -3622,7 +3678,7 @@ independently. Restore the common factor $1/\sqrt d$.
 The other terms are absorbed by \eqn{tree}, so that the dual
 value for the game of Section~\ref{sec:joint} is at most $C\sqrt d+1$
 including the nets, at every law satisfying \eqn{consistent}.
-This is a single application of the finite game principle.
+This uses the finite game principle once for the entire tree.
 The strategy variables form a finite product of compact
 convex balls. On the full simplex the minimized expected
 payoff without the admissibility restrictions is a
@@ -3649,18 +3705,398 @@ finite set, $C(d+1)^{12}$ is bounded by an absolute multiple of
 $\sqrt d$ there. This completes the proof for every finite length.
 \end{proof}
 
+\section{One order for all interval lengths}\label{sec:intervals}
+
+A bound on prefixes gives the same bound, up to a factor of two,
+on every interval. For short intervals this misses the dependence
+on their length. We can recover it by changing the order only
+inside blocks of at most $2d$ consecutive terms.
+
+For $0<s\le d$ put
+\[
+  F_d(s)=\min\{s,\sqrt{s\log(ed/s)}\},\qquad F_d(0)=0 .
+\]
+A cyclic interval may cross the end of the list. Each position
+occurs at most once.
+
+\begin{theorem}\label{thm:intervals}
+Let $d,n\ge1$ be integers and let $v_1,\ldots,v_n\in[-1,1]^d$ have mean
+$\bar v$. There is a permutation $\pi$ such that every cyclic
+interval $I$ of $k$ positions satisfies
+\begin{equation}\label{eq:intervals}
+ \left\|\sum_{i\in I}(v_{\pi(i)}-\bar v)\right\|_\infty
+       \le C F_d(\min\{k,n-k,d\}).
+\end{equation}
+Conversely, for any set $L\subseteq\{1,\ldots,n-1\}$ with
+$|L|\le e^{\gamma d}$ there is a zero-sum family of $n$ vectors
+in the cube for which \emph{every} subset of $k$ indices, $k\in L$,
+has sum of maximum norm at least $c F_d(\min\{k,n-k,d\})$.
+The constants $c,C,\gamma>0$ are absolute.
+
+In particular one family can attain the lower bound for all
+$0<k<n$ if $n\le e^{\gamma d}$. For any fixed $\eta>0$, if a single
+zero-sum family attains the lower bound with constant $\eta$
+at all these sizes, then $n\le e^{C_\eta d}$.
+\end{theorem}
+
+If $S_d(n)$ denotes the Steinitz constant restricted
+to families of length $n$, then
+\[
+ S_d(n)\asymp F_d(\min\{\lfloor n/2\rfloor,d\})\qquad(n\ge2),
+ \qquad S_d(1)=0 .
+\]
+Indeed $F_d$ is increasing and the lower example can be taken at
+$k=\lfloor n/2\rfloor$. The same order holds for the worst
+proportional-prefix error with arbitrary total. The lower example
+can depend on the set $L$ of prescribed sizes.
+
+\subsection{Refining a long order}
+
+Write $H(s)=\sqrt{s\log(2ed/s)}$ for $0<s\le2d$. We use the
+bounded-entry form of Spencer's theorem~\cite{Sp}. For $1\le r\le d$
+vectors in the cube, some signed sum has maximum norm at most
+$C H(r)$. We give the partial coloring argument for completeness
+(cf.~\cite[Theorem~3.5]{BN}).
+
+Choose independent uniform signs, and round each coordinate of
+their sum to the nearest multiple of $\lambda\sqrt r$, with
+$\lambda=A\sqrt{\log(2ed/r)}$ for a large absolute $A$.
+For each integer index $Z$ of a rounded coordinate,
+\[
+ \Pr(|Z|\ge j)\le2\exp(-j^2\lambda^2/8)\qquad(j\ge1)
+\]
+by the exponential moment bound $\cosh x\le e^{x^2/2}$.
+Give $z\in\mathbb Z$ probability $p(z)$ proportional to
+$\exp(-\lambda^2|z|/16)$. Summing the tail and the normalizing
+geometric series gives
+$\E[-\log p(Z)]\le C e^{-\lambda^2/16}$.
+Let $P$ be the law of the full index vector and $Q=p^{\otimes d}$.
+Taking $A$ sufficiently large gives $\E_P[-\log Q]\le r/16$.
+Thus
+\[
+ \max_z P(z)\ge \sum_z Q(z)P(z)=\E_P Q
+              \ge \exp(\E_P\log Q)\ge e^{-r/16}.
+\]
+A Hamming ball of radius $r/4$ has mass at most $e^{-r/8}$,
+since membership requires the inner product with its center to
+be at least $r/2$. Two signings in a largest fiber therefore differ
+in more than $r/4$ positions. Half their difference fixes those
+signs at cost at most $\lambda\sqrt r/2$. Repeat on the unset
+positions. The costs sum to $O(H(r))$, since for $0<u\le v\le 2d$
+\begin{equation}\label{eq:scaleratio}
+ \frac{H(u)}{H(v)}
+   \le \sqrt{(u/v)(1+\log(v/u))}\le C(u/v)^{1/4}.
+\end{equation}
+
+Start with the order of Corollary~\ref{cor:sharp}. If $n\ge d$,
+partition it into consecutive blocks of sizes in $[d,2d)$,
+absorbing the remainder into the last full block. For $n<d$ take
+a single block. For a set $B$ of indices write
+$D(B)=\sum_{j\in B}(v_j-\bar v)$. Each initial block of size $m$
+has $\norminf{D(B)}\le C H(m)$, by differencing prefixes or
+using $D(B)=0$ for the whole list.
+
+Recursively split a block $B$ of size $m\ge2$ into two consecutive
+children of sizes $\lfloor m/2\rfloor,\lceil m/2\rceil$, choosing
+their members anew. Pair off its vectors and sign the half-differences
+of the pairs by the preceding bound. The signs select one member
+of every pair for the child of size $\lfloor m/2\rfloor$. If $m$ is odd, leave the
+unpaired vector for the other child. Thus for either child $B'$
+of size $u$,
+\[
+ \left\|D(B')-\frac{u}{m}D(B)\right\|_\infty\le C H(m).
+\]
+Indeed in the odd case the extra term, up to sign, is half the
+difference of the block mean and the unpaired vector. Since
+$m/3\le u\le 2m/3$, we have $H(m)\le\sqrt3 H(u)$ and
+$(u/m)H(m)\le\sqrt{2/3}\,H(u)$. Induction gives
+$\norminf{D(B)}\le C' H(|B|)$ on the entire forest.
+
+Read the leaves in order. The empty and full intervals have zero
+error. By complementation take $1\le k\le n/2$.
+The complete initial blocks in an interval contribute $O(\sqrt d)$
+in total by the original order, also across the seam since the total
+of the centered vectors is zero. Such blocks occur only for $k\ge d$.
+There remain at most two linear pieces inside initial blocks.
+Decompose each into maximal complete subtrees. At each depth there
+are at most two, since their parents must straddle an endpoint.
+At each depth, rounding halves up and down gives sizes differing
+by at most one. Thus at the first contributing depth all sizes
+in that block are at most $\min(2d,k+1)$. At each further
+depth the maximum size decreases by a factor at most $2/3$.
+By \eqn{scaleratio} the bounds on a piece sum to
+$O(H(\min\{k,d\}))$, since $H$ is increasing and
+$H(2s)\le\sqrt2 H(s)$ for $s\le d$.
+Together with the elementary bound $2k$ this proves \eqn{intervals}.
+
+\subsection{One obstruction for many cardinalities}
+
+We repeat the columns of a sign matrix and compare the number
+of copies selected with the proportional count for each type.
+For small $k$, random rows detect the mass of the selected types. For larger
+$k$, we choose multiplicities so that many proportional counts
+stay away from integers. Orthogonal rows then suffice.
+
+We may assume $L\ne\varnothing$ and replace each $k\in L$
+by $\min(k,n-k)$, by complementation. Fix a sufficiently small absolute
+$\delta>0$ and put $\gamma=\delta/256$. If $\delta d<2$, at most one
+size is prescribed. For that size $k\le n/2$, take
+$a=\lfloor n/(2k)\rfloor$ copies of $e_1$ and pad with zeros.
+Subtract the mean from each vector. Since $ka/n\in[1/4,1/2]$,
+every $k$-subset has sum of maximum norm at least $1/4$.
+This suffices in bounded dimension.
+
+Now let $m$ be the largest power of two at most $\delta d$,
+so $m\ge2$. Take a $d$-by-$m$ sign matrix $A$ with a Sylvester
+matrix in the first $m$ rows. Use $a_j$ copies of column $j$,
+where the nonnegative integer counts sum to $n$. Subtract the mean
+of the list from each vector and divide by two. We obtain a zero-sum
+family in the cube. Put $t=k/n$. Every $k$-subset has sum
+\begin{equation}\label{eq:integerobstruction}
+ \tfrac12 A(x-ta),\qquad
+ x\in\mathbb Z_{\ge0}^m,\qquad \sum_j x_j=k ,
+\end{equation}
+where $x$ counts the selected copies. In particular its maximum
+norm is at least $|x-ta|_2/2$ by orthogonality.
+
+\paragraph{Choosing the counts.}
+If $n\le m$, use $n$ distinct column indices once each.
+If $n>m$, split $n$ as evenly as possible into $r=m/2$ integers
+$b_i$. For each $i$ independently, split $b_i$ into two counts
+$U_i,b_i-U_i$ with $U_i$ uniform on $\{0,\ldots,b_i\}$.
+For any prescribed $k>m/6$ and $b=b_i$, we have $bt\ge1/6$
+since $b\ge n/m$. Put $p=\lceil1/(24t)\rceil$. Then
+$p\le\lceil b/4\rceil\le b/2$ and $1/24\le pt\le13/24$.
+Of $ut$ and $(u+p)t$, at least one has distance at least $1/48$
+from the integers. Counting these pairs for $0\le u\le b-p$,
+with each index used at most twice, gives
+\[
+ \Pr\{\operatorname{dist}(U_i t,\mathbb Z)\ge1/48\}\ge1/4 .
+\]
+If $N$ counts successes, independence gives
+$\Pr(N<r/8)\le e^{r/8}\E e^{-N}\le
+ \exp(r/8-(1-e^{-1})r/4)\le e^{-r/32}$.
+As $r>\delta d/4$, a union bound over the prescribed sizes
+gives one choice with $N\ge r/8$ for all of them above $m/6$.
+For these sizes $|x-ta|_2\ge\sqrt{r/8}/48\ge c\sqrt d$.
+
+\paragraph{Choosing the remaining rows.}
+We still need all $k\le n/2$ if $n\le m$, and $k\le m/6$
+otherwise. In both cases $k\le m/2$ and $ta_j\le1/2$ for all $j$,
+since in the second case $b_i\le3n/m$. Fix $x$ in
+\eqn{integerobstruction}, and write $y=x-ta$.
+On $J=\{j:x_j>0\}$ we have $y_j\ge x_j/2$, so that
+$\sum_{j\in J} y_j\ge k/2$ even if a single type is selected
+many times.
+
+Choose the remaining rows independently with independent uniform
+signs. Put $h=\min\{k,\lfloor\tfrac12\log_{24}(d/k)\rfloor\}\ge1$.
+Partition $J$ into at most $h$ parts of size at most $\lceil k/h\rceil$.
+For each part $B$, the signed sum $X$ on that part in one row
+has variance $V=|y_B|_2^2$ and fourth moment at most $3V^2$
+by expansion. Cauchy--Schwarz on $\{X^2\ge V/2\}$ gives probability
+at least $1/12$ for this event. By symmetry,
+$X\ge\sqrt{V/2}$ with probability at least $1/24$.
+Independently the sum off $J$ is nonnegative with probability
+at least $1/2$. Thus with probability at least
+$24^{-h}/2\ge\sqrt{k/d}/2$ this row gives at least
+\[
+ 2^{-1/2}\sum_B |y_B|_2
+ \ge \frac{k}{2\sqrt{2\lceil k/h\rceil}}
+ \ge \tfrac14\sqrt{kh}\asymp F_d(k).
+\]
+The probability that all $d-m$ rows fail is at most
+$e^{-\sqrt{kd}/4}$. There are $\binom{m+k-1}{k}\le(2ed/k)^k$
+possible count vectors. Choose $\delta$ small enough that
+$\sqrt z/4\ge\log(2ez)+2$ for $z\ge2/\delta$.
+The total failure probability over the remaining sizes is then
+at most $\sum_{k\ge1}e^{-2k}<1$. This proves the lower bound.
+
+\paragraph{The limit on simultaneous sharpness.}
+Suppose a single zero-sum family satisfies the lower bound with
+constant $\eta>0$ at every proper nonzero size. Order it by
+Corollary~\ref{cor:sharp}. Consider the prefixes of lengths $jd$
+for $0\le j<\lfloor n/d\rfloor$. The difference of any two is,
+up to sign, a sum of between $d$ and $n-d$ terms. Their endpoints
+are therefore $\eta\sqrt d$ apart in maximum norm and lie in
+$[-C\sqrt d,C\sqrt d]^d$. Packing disjoint open cubes of radius
+$\eta\sqrt d/2$ gives
+\[
+  \lfloor n/d\rfloor\le (1+2C/\eta)^d.
+\]
+This proves the asserted exponential upper bound.\hfill$\square$
+
 \clearpage
-\section*{Scope of the finite checks}
-The proof of Theorem~\ref{thm:main} is analytic. The accompanying
-\texttt{verify.py} runs 138 finite diagnostic suites. The table
-identifies selected functions and the steps they test on examples.
-Many identities use integer or rational arithmetic. The optimized
-prices and some curvature estimates use floating-point tolerances.
+\section{Subsets with sum in the cube}\label{sec:box}
+
+There is a related question in which the target is the unit cube
+itself. Write $\tau(d)$ for the least $l$ such that every list of
+$n\ge2$ cube vectors with total in the cube has a subset of between
+$2$ and $l$ terms with sum in the cube. This parameter arose in
+the work of Dash, Fukasawa and G\"unl\"uk~\cite{DFG} on the master
+equality polyhedron. Buchin, Matou\v{s}ek, Moser and
+P\'alv\"olgyi~\cite{BMMP} proved an upper bound $4(2d)^d$ and
+obtained the lower scale $(c\sqrt d)^d$ in dyadic dimensions.
+Han~\cite[Corollary~8.1]{Han} obtains the lower scale in all
+large dimensions even for sign vectors, prescribing odd lengths
+via trades in simple games. We give a direct comparison that
+works for every minimal zero-sum sign list. The first construction
+of~\cite{BMMP} doubles the dimension to exclude subsums on the
+boundary. Deleting one term lets us perturb toward that term in
+the original dimension.
+
+\begin{theorem}\label{thm:box}
+For absolute $c,C>0$ and all $d\ge1$,
+\[
+ (c\sqrt d)^d\le\tau(d)\le(C\sqrt d)^d.
+\]
+More precisely, $\tau(d)\ge D(\{-1,1\}^d)-1$, where $D$ is the
+maximum length of a zero-sum list with no nonempty proper
+zero-sum sublist.
+\end{theorem}
+
+\begin{proof}
+Use the packing argument of~\cite{BMMP} with
+Corollary~\ref{cor:sharp}. All prefixes in a suitable order lie in
+a cube of radius $2C\sqrt d+1$. Cover it by
+$M=\lceil4C\sqrt d+2\rceil^d$ cubes of side one.
+If $n\ge2M$, two of the first $M+1$ even prefixes, starting with
+the empty one, lie in the same cube. Take their difference.
+Otherwise take the whole family. This bounds $\tau(d)$ by $2M$.
+
+Let $u_1,\ldots,u_t$ be a minimal zero-sum list of sign vectors.
+Its length is even. It is bounded in terms of $d$, since the first
+$t$ prefixes in a Steinitz order, starting at zero, are distinct
+lattice points in a bounded cube. For $t=2$ the claim is immediate.
+For $t\ge4$, reflect coordinates so that $u_t=-\one$. Set
+\[
+ v_i=(1-1/(2t))u_i+u_t/(2t)\quad(1\le i<t),
+ \qquad \sum_{i<t} v_i=\tfrac12\one .
+\]
+For a selection of $k$ terms, $2\le k\le t-1$, write $b$ for the
+sum of the corresponding $u_i$. Membership of the new sum in
+the cube means
+\begin{equation}\label{eq:parity}
+ -t\le(t-\tfrac12)b_j-\tfrac k2\le t
+                  \quad(1\le j\le d).
+\end{equation}
+The left inequality excludes $b_j\le-1$ and the right excludes
+$b_j\ge2$. All coordinates of $b$ have the same parity, so
+$b=0$ or $b=\one$. The former contradicts minimality. In the
+latter case adding $u_t$ gives zero, so all $t-1$ terms were
+selected. This proves the comparison with $D$.
+
+For the numerical lower bound we use Alon and V\~u~\cite[Proposition~3.4.3]{AV}.
+In every sufficiently large dimension there is a $d$-by-$(d+1)$
+sign matrix of rank $d$ whose kernel vector has two nonzero
+coordinates with absolute ratio at least $(c\sqrt d)^d$.
+Flip column signs so that the primitive integral kernel vector
+is nonnegative. Using its entries as multiplicities gives a list
+of length $t\ge(c\sqrt d)^d$. Since every integral relation is
+an integer multiple of the primitive one, this list is minimal.
+Adjusting $c$ handles the subtraction of one and bounded dimensions.
+\end{proof}
+
+Restrict the inputs to signs to define $\tau_{\pm1}(d)$. Han observes that
+$\tau_{\pm1}(d)+1\le D(\{-1,1\}^d)$ when $\tau_{\pm1}(d)>2$,
+by appending the negative total to a longest minimal list.
+Thus $D-1$ lies between the two box parameters. Applying the
+lower bound of~\cite[Theorem~1.1]{KOW} to $D$ would recover
+$\tau(d)\ge d^{d/2}2^{-d-o(d)}$, which~\cite{Han} obtains even
+for $\tau_{\pm1}$. Theorem~\ref{thm:box} uses neither preprint.
+
+The upper scale also follows from the Euclidean estimate
+of~\cite[Theorem~1.2]{Euclid} by volume comparison, as in
+\cite[Remark~3.5]{KOW} for lattice points. Center the steps and
+divide by $2\sqrt d$ to put them in the Euclidean unit ball.
+Restoring scale and the mean puts the prefixes in a ball of
+radius $O(d)$. The unit grid cubes meeting this ball lie in its
+$\sqrt d$-neighborhood, of volume at most $(C\sqrt d)^d$.
+
+\subsection{How many terms must subadditivity test?}\label{sec:arity}
+
+For an integer $N\ge1$, put $I=[-N,N]^d\cap\mathbb Z^d$.
+For $0\ne r\in I$, consider
+a function $f:I\to\mathbb R$ with $f(r)=1$. A test of length $k$
+is the inequality
+\[
+ f(x_1+\cdots+x_k)\le \sum_{i=1}^k f(x_i),
+ \qquad x_i\in I,\quad x_1+\cdots+x_k\in I ,
+\]
+with repetitions allowed. One asks how long the tests must be
+to imply $\sum_i f(x_i)\ge1$ on every list with sum $r$.
+This is the validity question in~\cite{DFG}. The tests through
+length $\tau(d)$ suffice. Indeed, scale by $1/N$ to find a
+sublist of between $2$ and $\tau(d)$ terms with sum in $I$
+after scaling back. Replacing it by its sum cannot increase
+the total cost and shortens the list. Iterate down to $r$.
+
+\begin{corollary}\label{cor:arity}
+For every sufficiently large $d$, some $N,r,f$ pass all tests
+of lengths up to $(c\sqrt d)^d$ but fail on a longer list
+with sum $r$. This holds even with $f(-Ne_j)=0$ for all $j$ and
+$f(x)+f(r-x)=1$ whenever $x,r-x\in I$.
+\end{corollary}
+
+\begin{proof}
+Use the primitive relation in the proof of Theorem~\ref{thm:box}.
+Every nonzero nonnegative integral relation on its sign columns
+has length at least $t$, even with unrestricted repetitions.
+This is where we need more than minimality under taking sublists.
+Set $N=t$, $r=(t/2)\one$ and
+$S=\{t v_i:i<t\}\subset I$. Its entries in each coordinate
+are $-t$ or $t-1$. No sum of $2$ through $t-2$ elements of $S$,
+\emph{even with repetitions}, lies in $I$. Indeed \eqn{parity}
+would give a nonzero nonnegative integral relation of length
+at most $t-1$, adjoining $u_t$ if necessary.
+Nor can $r$ minus a sum of $q$ such elements lie in $I$ for
+$1\le q\le t-3$. Subtract the chosen multiplicities from the
+original ones. The resulting integer coefficients have sum
+$k=t-1-q$ and \eqn{parity} still applies, including its parity
+conclusion. Thus the $q$ original sign vectors subtracted
+have sum $\one$ or zero, again impossible.
+
+We adapt the construction in~\cite{DFG}. The exclusion with
+repetitions lets us give $0$ and all of $S$ cost zero. Give
+$r$ cost one and all other elements cost $1/2$. Call this
+function $g$. It satisfies the complementary identities since
+$r-S$ misses $I$. In a test of length at most $t-2$, discard zero
+terms. Two terms of cost $1/2$, or one of cost one, pay for any
+sum. Terms from $S$ alone cannot violate the test by the first
+exclusion. With one term of cost $1/2$, a violation would require
+sum $r$, contrary to the second exclusion. Meanwhile the original
+$t-1$ terms sum to $r$ at cost zero.
+
+Finally put $a_j=g(-Ne_j)$ and
+$f(x)=(g(x)+a\cdot x/N)/(1+a\cdot r/N)$.
+The denominator is positive. The linear terms cancel in every
+test, the complement identities persist, and $f(-Ne_j)=0$.
+The same list still violates the required inequality, since
+its total cost is $1-1/(1+a\cdot r/N)$. Decreasing the absolute
+constant $c$ gives $(c\sqrt d)^d\le t-2$.
+\end{proof}
+
+\clearpage
+\section*{Formalization and finite checks}
+\paragraph{Formalization.}
+The Lean~4 development proves Theorem~\ref{thm:main} and
+Corollary~\ref{cor:sharp} without additional mathematical hypotheses.
+It treats real coordinates, indexed repetitions and all finite
+lengths in the tracking theorem. The lower bound for the supremum
+uses one family in each dimension, of length
+$2^{\lfloor\log_2(d+1)\rfloor}$. Theorems~\ref{thm:intervals} and~\ref{thm:box} and
+Corollary~\ref{cor:arity} are proved analytically in
+Sections~\ref{sec:intervals}--\ref{sec:box} and lie outside that formalization.
+
+\paragraph{Finite checks.}
+The script \texttt{verify.py} runs 140 diagnostic suites. Selected
+tests appear below. Many use exact arithmetic. Some prices and
+curvature estimates use floating-point tolerances.
 
 \begin{center}
 \small
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.03}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 Suite & Finite check & Location\\
@@ -3690,29 +4126,41 @@ Suite & Finite check & Location\\
 \texttt{check\_side\_disclosure\_lists} & Jump intervals, one mark per band & \S\ref{sec:jump}\\
 \texttt{check\_subtree\_projection\_return} & Dual radii and exponent margins & \eqn{suffix}, \eqn{tree}\\
 \texttt{check\_schedule\_cost\_decay} & Class costs at seven indices & \eqn{classes}, \eqn{interface}--\eqn{boundary}\\
+\texttt{check\_cyclic\_intervals} & Splits and subset multiplicities & \eqn{intervals}, \eqn{integerobstruction}\\
+\texttt{check\_box\_subsets} & Parity and repeated summands & \eqn{parity}, Corollary~\ref{cor:arity}\\
 \bottomrule
 \end{tabular*}
 \end{center}
 
-Some suites concern preliminary or related constructions. The tests
-do not run the full game or certify the limiting choice of laws,
-the induction over arbitrary depth or the asymptotic quantifiers.
-No proof-assistant formalization is claimed.
+Some suites test related constructions. These examples do not run
+the full game or certify the limiting argument, the induction over
+arbitrary depth or the asymptotic bounds.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Qian Peng and Peiwei Wu conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \clearpage
 \begin{thebibliography}{99}
 \small\raggedright
+\setlength{\itemsep}{0.9pt}
 \bibitem{Aden}
 I.~Aden-Ali, \emph{Optimal online discrepancy minimization in linear time},
 \arxiv{2607.04388} (2026).
+
+\bibitem{AV}
+N.~Alon and V.~H. V\~u, \doi{10.1006/jcta.1997.2780}{Anti-Hadamard matrices,
+coin weighing, threshold gates, and indecomposable hypergraphs},
+J. Combin. Theory Ser.~A \textbf{79} (1997), no.~1, 133--160.
 
 \bibitem{AT}
 D.~J. Altschuler and K.~Tikhomirov,
 \emph{Online Beck--Fiala down to logarithmic sparsity},
 \arxiv{2607.14238} (2026).
+
+\bibitem{ABG}
+G.~Ambrus, I.~B\'ar\'any and V.~Grinberg,
+\doi{10.1016/j.laa.2016.02.035}{Small subset sums},
+Linear Algebra Appl. \textbf{499} (2016), 66--78.
 
 \bibitem{AH}
 G.~Ambrus and R.~Heck, \doi{10.1112/mtk.70085}{A note on the Steinitz lemma},
@@ -3748,16 +4196,43 @@ in \emph{Building Bridges: Between Mathematics and Computer Science},
 Bolyai Soc. Math. Stud. \textbf{19}, Springer, Berlin, 2008
 (electronic publication 2010), 31--45.
 
+\bibitem{BMMP}
+K.~Buchin, J.~Matou\v{s}ek, R.~A. Moser and D.~P\'alv\"olgyi,
+\doi{10.1007/s10107-011-0474-y}{Vectors in a box},
+Math. Program. Ser.~A \textbf{135} (2012), nos.~1--2, 323--335.
+
 \bibitem{Ch}
 S.~Chobanyan, \doi{10.1007/978-1-4612-0253-0_1}{Convergence a.s. of
 rearranged random series in Banach space and associated inequalities},
 in \emph{Probability in Banach Spaces, 9}, Progr. Probab. \textbf{35},
 Birkh\"auser, Boston, 1994, 3--29.
 
+\bibitem{DFG}
+S.~Dash, R.~Fukasawa and O.~G\"unl\"uk,
+\doi{10.1007/s10107-010-0384-4}{The master equality polyhedron with multiple rows},
+Math. Program. Ser.~A \textbf{132} (2012), nos.~1--2, 125--151.
+
+\bibitem{Euclid}
+\doi{10.83295/c5sq-ukt2}{The Euclidean Steinitz--Bergstr\"om theorem},
+preprint (2026).
+
 \bibitem{GS}
 V.~S. Grinberg and S.~V. Sevast'yanov,
 \doi{10.1007/BF01086559}{Value of the Steinitz constant},
 Funct. Anal. Appl. \textbf{14} (1980), no.~2, 125--126.
+
+\bibitem{Han}
+B.~Han, \emph{Prescribing the shortest trade in a simple game},
+\arxiv{2612.39748} (2026).
+
+\bibitem{Hm}
+A.~Hmadi, \emph{Online balancing of vectors with small coordinates},
+\arxiv{2608.12490} (2026).
+
+\bibitem{KOW}
+S.~Kuhlmann, T.~Oertel and N.~Wengiel,
+\emph{Davenport constants of high-dimensional integer sets},
+\arxiv{2611.14140} (2026).
 
 \bibitem{Nik}
 A.~Nikolov, \emph{The Koml\'os conjecture holds for vector colorings},
@@ -3772,6 +4247,10 @@ Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25534641}{doi:10.5281/zenodo
 S.~V. Sevast'janov,
 \doi{10.1016/0166-218X(94)90036-1}{On some geometric methods in scheduling
 theory: A survey}, Discrete Appl. Math. \textbf{55} (1994), no.~1, 59--82.
+
+\bibitem{Sp}
+J.~Spencer, \doi{10.1090/S0002-9947-1985-0784009-0}{Six standard deviations suffice},
+Trans. Amer. Math. Soc. \textbf{289} (1985), no.~2, 679--706.
 
 \bibitem{St}
 E.~Steinitz, \doi{10.1515/crll.1913.143.128}{Bedingt konvergente Reihen

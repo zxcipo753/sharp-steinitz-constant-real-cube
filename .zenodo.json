@@ -1,27 +1,31 @@
 {
-  "title": "The Sharp Square-Root Steinitz Constant for the Real Cube",
+  "title": "The Steinitz Constant of the Real Cube Has Order √d",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
-  "publication_date": "2026-12-24",
+  "version": "2.0.0",
+  "publication_date": "2026-12-25",
   "access_right": "open",
   "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "<p>Every finite family of vectors in the real cube [−1,1]<sup>d</sup> admits distinct times in (0,1) such that, for every t in [0,1], the sum of the vectors placed by time t differs from t times the total by at most C√d in maximum norm. The constant is absolute and independent of the length, the multiplicities and the precision of the entries. For zero total this gives an ordering with all partial sums bounded by C√d. A row-deleted Hadamard matrix gives a matching lower bound up to an absolute factor.</p><p>The proof decomposes the columns into groups with independently adjustable coefficients. A potential on nested subspaces bounds the total cost of changes in the conditional law of a signed coordinate. A single finite game combines the subdivisions, restricting the additional cost of interpolation to a small total rank near the boundaries.</p>",
+  "description": "<p>Every finite zero-sum family in [&minus;1,1]<sup>d</sup> can be ordered with all partial sums in [&minus;C&radic;d, C&radic;d]<sup>d</sup> for an absolute constant C, matching B&aacute;r&aacute;ny's lower bound in order. For arbitrary total v, we choose distinct times in (0,1) so that the sum by time t stays within C&radic;d of tv in maximum norm for all t &isin; [0,1]. A potential on nested subspaces controls all subdivisions in one finite game (Theorem 1 and Corollary 2).</p><p>For n vectors, one cyclic order gives error O(min{s, &radic;(s log(ed/s))}) from (k/n)v on every interval of k terms, where 0 &lt; k &lt; n and s = min{k, n&minus;k, d}. This is sharp even for arbitrary k-subsets: one zero-sum family witnesses sharpness for all k if n &le; e<sup>cd</sup>, and any fixed lower constant forces n &le; e<sup>Cd</sup> for such a family (Theorem 10). We also establish a universal comparison between short box subsums and the sign-cube Davenport constant, determining that the subadditivity test length for integer boxes is d<sup>d/2</sup> e<sup>O(d)</sup> (Theorem 11 and Corollary 12).</p><p>A companion Lean 4 development verifies Theorem 1 and Corollary 2 (including the actual real-cube Steinitz constant supremum and arbitrary-total ordering); Theorems 10 and 11 and Corollary 12 are proved analytically with companion Python diagnostic suites.</p>",
   "keywords": [
     "Steinitz constant",
     "real cube",
     "vector balancing",
     "discrepancy theory",
-    "rearrangements"
+    "rearrangements",
+    "Davenport constant",
+    "integer box subadditivity"
   ]
 }

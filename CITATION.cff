@@ -1,45 +1,25 @@
-cff-version: 1.2.0
-message: "Please cite the preprint using the preferred citation below. This record also identifies the companion verification code."
-title: "The Sharp Square-Root Steinitz Constant for the Real Cube"
-type: software
-version: "1.1.0"
-date-released: "2026-12-24"
+cff-version: "1.2.0"
+message: "If you use or cite this work, please use the metadata below."
+type: article
+title: "The Steinitz Constant of the Real Cube Has Order √d"
 authors:
-  - given-names: Qian
-    family-names: Peng
+  - family-names: "Peng"
+    given-names: "Qian"
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: "qianpeng@student.unimelb.edu.au"
-  - given-names: Peiwei
-    family-names: Wu
+  - family-names: "Wu"
+    given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-contact:
-  - given-names: Qian
-    family-names: Peng
-    email: "qianpeng@student.unimelb.edu.au"
-    orcid: "https://orcid.org/0009-0009-2486-2485"
-license: MIT
+version: "2.0.0"
+doi: "10.5281/zenodo.25629537"
+date-released: "2026-12-25"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/zxcipo753/sharp-steinitz-constant-real-cube"
 keywords:
-  - Steinitz constant
-  - discrepancy theory
-  - vector balancing
-  - rearrangements
-abstract: >-
-  Finite diagnostic tests accompanying the proof that the Steinitz constant
-  of the real d-dimensional cube has order square root of d.
-preferred-citation:
-  type: unpublished
-  title: "The Sharp Square-Root Steinitz Constant for the Real Cube"
-  authors:
-    - given-names: Qian
-      family-names: Peng
-      orcid: "https://orcid.org/0009-0009-2486-2485"
-      email: "qianpeng@student.unimelb.edu.au"
-    - given-names: Peiwei
-      family-names: Wu
-      orcid: "https://orcid.org/0009-0008-3096-1669"
-  year: 2026
-  month: 12
-  date-released: "2026-12-24"
-  version: "1.1.0"
-  license: CC-BY-4.0
-  notes: "Preprint."
+  - "Steinitz constant"
+  - "real cube"
+  - "vector balancing"
+  - "discrepancy theory"
+  - "rearrangements"
+  - "Davenport constant"
+  - "integer box subadditivity"

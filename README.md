@@ -1,34 +1,58 @@
-# The Sharp Square-Root Steinitz Constant for the Real Cube
+# The Steinitz Constant of the Real Cube Has Order √d
 
-**Qian Peng** ([ORCID](https://orcid.org/0009-0009-2486-2485), [corresponding author](mailto:qianpeng@student.unimelb.edu.au)) and **Peiwei Wu** ([ORCID](https://orcid.org/0009-0008-3096-1669))
+Qian Peng ([corresponding author](mailto:qianpeng@student.unimelb.edu.au)) and Peiwei Wu
 
-December 24, 2026 · [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Citation](CITATION.cff)
+December 24, 2026; expanded December 25, 2026
 
-## Theorem 1
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 verification](lean4/VERIFICATION_SUMMARY.md)  
+[Archived paper on the dimension bound](https://doi.org/10.5281/zenodo.25580527) · Sections 15 and 16 are new to this manuscript.
 
-There is an absolute constant $C$ such that for every integer $d\ge 1$ and every finite family $v_1,\ldots,v_n\in[-1,1]^d$ there are distinct times $t_1,\ldots,t_n\in(0,1)$ satisfying
+## Uniform tracking and the cube constant
+
+Theorem 1 assigns distinct times in $(0,1)$ to any finite indexed family of real vectors $v_j\in[-1,1]^d$, including repeated vectors. A single choice satisfies
 
 $$
-\sup_{0\le t\le1}
-\left\|\sum_{j=1}^n(\mathbf{1}_{t_j\le t}-t)v_j\right\|_\infty
-\le C\sqrt d .
+\sup_{0\le t\le1}\left\|\sum_{j=1}^n(\mathbf{1}_{t_j\le t}-t)v_j\right\|_\infty\le C\sqrt d
 $$
 
-For zero total, sorting the times bounds every partial sum. Deleting the constant row of a Sylvester Hadamard matrix gives the matching lower bound, so $S(\ell_\infty^d)=\Theta(\sqrt d)$. The entries are unrestricted real numbers in the cube. The estimate is uniform in length and multiplicities.
+with an absolute constant. For zero total, sorting the times gives one order with all partial sums bounded by $C\sqrt d$. A deleted-row Hadamard family of length $2^{\lfloor\log_2(d+1)\rfloor}$ witnesses the lower bound for the supremum over lengths. Thus $S(\ell_\infty^d)=\Theta(\sqrt d)$ (Corollary 2).
 
-The proof assigns times using independently adjustable groups of columns. A single finite game combines the subdivisions, and a potential on nested subspaces bounds their total cost. Only the ranks near group boundaries require a second ordering estimate. This resolves the dimension-only free-order cube part of [Bansal and Nikolov, Problem 3](https://arxiv.org/abs/2608.00140). Prescribed-order signing, Euclidean norms and the optimal dependence on length are separate questions.
+The proof combines all subdivisions in one finite game. The decrease of a potential along nested subspaces pays for successive corrections. This removes the factor $\log^{3/2}(ed)$ in the [earlier Peng–Wu bound](https://doi.org/10.5281/zenodo.25534641).
 
-The earlier [Peng–Wu preprint](https://doi.org/10.5281/zenodo.25529845) obtained the same dimension exponent with an additional $\log^{3/2}(ed)$ factor.
+## One order for all lengths
 
-## Build and checks
+For $0<s\le d$, set $F_d(s)=\min\{s,\sqrt{s\log(ed/s)}\}$ and $F_d(0)=0$. For any $n\ge1$ vectors with mean $\bar v$, Theorem 10 gives one permutation $\pi$ such that every cyclic interval $I$ of $k$ positions satisfies
 
-Run both commands in this directory with Tectonic and Python 3 installed.
+$$
+\left\|\sum_{i\in I}(v_{\pi(i)}-\bar v)\right\|_\infty
+\le C F_d(\min\{k,n-k,d\}).
+$$
+
+For any prescribed set $L\subseteq\{1,\ldots,n-1\}$ of at most $e^{\gamma d}$ cardinalities, one zero-sum family has the following property. For every $k\in L$, every $k$-element subset has sum of maximum norm at least $c F_d(\min\{k,n-k,d\})$. Thus a single family can work for all sizes when $n\le e^{\gamma d}$. For any fixed positive lower constant, simultaneous sharpness at all sizes forces $n\le e^{O(d)}$.
+
+Taking $k=\lfloor n/2\rfloor$ gives the sharp worst-case dependence on dimension and length in the free-order cube part of [Bansal and Nikolov, Problem 3](https://arxiv.org/pdf/2608.00140#page=19). The proof allows reordering after seeing the entire input. Prescribed-order signed prefixes and Euclidean norms are separate problems.
+
+## Subsets with sum in the cube
+
+Let $\tau(d)$ be the least $l$ such that a list of at least two cube vectors whose sum lies in the cube always has a sublist of between $2$ and $l$ terms with sum in the cube. Theorem 11 gives
+
+$$
+(c\sqrt d)^d\le\tau(d)\le(C\sqrt d)^d.
+$$
+
+Deleting one term of a minimal zero-sum sign list and perturbing toward it gives $\tau(d)\ge D(\{-1,1\}^d)-1$ for the sign-cube Davenport constant. The numerical lower bound uses [Alon and Vũ, Proposition 3.4.3](https://doi.org/10.1006/jcta.1997.2780). Applied to a primitive relation, the same construction gives matching bounds up to exponential factors on the subadditivity test length in Corollary 12. [Han, Corollary 8.1](https://arxiv.org/pdf/2612.39748#page=30) gives strong lower examples even for sign vectors. The proof here uses the perturbation to handle arbitrary minimal sign lists, and uses primitivity to rule out short relations with unrestricted repetitions.
+
+## Verification and use
+
+The paper gives analytic proofs throughout. A separate Lean 4 development establishes Theorem 1 and Corollary 2, including the bounds on the actual supremum and the arbitrary-total ordering statement. Theorems 10 and 11 and Corollary 12 are outside its scope. The manuscript builds independently of that development.
+
+Run the following commands in this directory with Tectonic and Python 3 installed.
 
 ~~~sh
 tectonic main.tex
 python3 -I -B -W error verify.py
 ~~~
 
-The proof is analytic. The [standard-library verifier](verify.py) runs 138 finite diagnostic test suites on intermediate algebraic, combinatorial and numerical identities, including coefficient extraction, interpolation, conditional optimization and delayed jumps. The checks do not certify the asymptotic quantifiers. No proof-assistant formalization is claimed.
+The Python script uses the standard library. Its 140 finite diagnostic suites include tests of interpolation, coefficient extraction, conditioning, delayed jumps, balanced splitting, cyclic complements, paired multiplicities, simultaneous subset bounds and box tests with repeated summands. The paper lists selected tests and their mathematical scope. Some checks use floating-point tolerances. No general theorem depends on these runs.
 
 The [license](LICENSE) applies CC BY 4.0 to the manuscript and MIT to the code.

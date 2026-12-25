@@ -9564,6 +9564,215 @@ def check_schedule_cost_decay():
         stats["summable class payments"]+=1
 
 
+def check_cyclic_intervals():
+    # Finite checks for the interval theorem. Work with integer columns and
+    # multiply centered sums by n. The initial order here is arbitrary.
+    local = Random(105741)
+    for d in (1, 2, 3, 5, 8):
+        for n in sorted({1, 2, d, d+1, 2*d-1, 2*d, 3*d+2}):
+            v = [tuple(local.randrange(-4,5) for _ in range(d)) for _ in range(n)]
+            def total(ids):
+                return tuple(sum(v[j][i] for j in ids) for i in range(d))
+            whole = total(range(n))
+            def centered(ids):
+                return minus(scale(n,total(ids)),scale(len(ids),whole))
+            def split(ids):
+                m = len(ids)
+                if m == 1:
+                    return ids, [set(ids)]
+                r = m//2
+                pairs = list(zip(ids[:2*r:2],ids[1:2*r:2]))
+                diffs = [minus(v[i],v[j]) for i,j in pairs]
+                signs = min(product((1,-1),repeat=r),
+                            key=lambda s:max(map(abs,lin(zip(s,diffs),d))))
+                left = [p[int(t < 0)] for p,t in zip(pairs,signs)]
+                right = [p[int(t > 0)] for p,t in zip(pairs,signs)] + ids[2*r:]
+                delta = minus(scale(m,centered(left)),scale(r,centered(ids)))
+                raw = scale(m,lin(zip(signs,diffs),d))
+                if m % 2:
+                    raw = plus(raw,minus(total(ids),scale(m,v[ids[-1]])))
+                assert scale(2,delta) == scale(n,raw)
+                assert minus(scale(m,centered(right)),scale(m-r,centered(ids))) == scale(-1,delta)
+                a, sa = split(left)
+                b, sb = split(right)
+                stats["balanced interval splits"] += 1
+                return a+b, [set(ids)]+sa+sb
+            roots = [list(range(j,j+d)) for j in range(0,n-d+1,d)] or [[]]
+            roots[-1].extend(range(n-n%d,n))
+            tree = [split(ids) for ids in roots]
+            order = sum((pair[0] for pair in tree),[])
+            assert sorted(order) == list(range(n))
+            for start in range(n):
+                for k in range(n+1):
+                    arc = (order+order)[start:start+k]
+                    complement = set(range(n))-set(arc)
+                    assert centered(arc) == scale(-1,centered(complement))
+                    pieces = []
+                    for block, nodes in tree:
+                        partial = set(arc).intersection(block)
+                        for node in nodes:
+                            if node <= partial:
+                                pieces.append(node)
+                                partial -= node
+                        assert not partial
+                    assert sum(map(len,pieces)) == k
+                    assert lin(((1,centered(s)) for s in pieces),d) == centered(arc)
+                    stats["cyclic interval decompositions"] += 1
+    # Test a related one-size construction on actual k-subsets with padded
+    # zero entries before centering and non-dyadic lengths.
+    for n in range(2,15):
+        for k in range(1,n//2+1):
+            a = n//(2*k)
+            assert n <= 4*k*a <= 2*n
+            m = 1 << (k.bit_length()-1)
+            columns = [tuple((-1)**bin(i&j).count("1") for i in range(m)) for j in range(m)]
+            raw = [col for col in columns for _ in range(a)] + [(0,)*m]*(n-m*a)
+            full = tuple(map(sum,zip(*raw)))
+            w = [minus(scale(n,col),full) for col in raw]
+            assert tuple(map(sum,zip(*w))) == (0,)*m
+            for subset in combinations(range(n),k):
+                counts = [sum(i//a == j for i in subset) for j in range(m)]
+                y = [n*x-k*a for x in counts]
+                z = tuple(map(sum,zip(*(w[i] for i in subset))))
+                assert z == lin(zip(y,columns),m)
+                assert dot(z,z) == m*dot(y,y)
+                assert 16*max(map(abs,z))**2 >= n*n*m
+                stats["prescribed-cardinality subset sums"] += 1
+    # Fractional counts in an independently split pair. Test every split,
+    # including zero, and every admissible multiplier in these ranges.
+    def residue(u,k,n):
+        r = u*k % n
+        return min(r,n-r)
+    for n in range(2,81):
+        for k in range(1,n//2+1):
+            p = (n+24*k-1)//(24*k)
+            for b in range(2,n+1):
+                if 6*b*k < n:
+                    continue
+                assert 2*p <= b and 24*residue(p,k,n) >= n
+                good = [48*residue(u,k,n) >= n for u in range(b+1)]
+                assert all(good[u] or good[u+p] for u in range(b-p+1))
+                assert 4*sum(good) >= b+1
+                stats["paired residue counts"] += 1
+    # Small simultaneous examples. Choose the multiplicities just once
+    # for each (n,m), before traversing the subset sizes. These examples
+    # test the algebra of both regimes, without using asymptotic cutoffs.
+    for m in (2,4,8):
+        r = m//2
+        columns = [tuple((-1)**bin(i&j).count("1") for i in range(m)) for j in range(m)]
+        for n in range(2,13):
+            if n <= m:
+                a = [int(j<n) for j in range(m)]
+            else:
+                sizes = [n//r + int(i<n%r) for i in range(r)]
+                u = next(z for z in product(*(range(b+1) for b in sizes))
+                         if all(8*sum(48*residue(v,k,n) >= n for v in z) >= r
+                                for k in range(m//6+1,n//2+1)))
+                a = [v for x,b in zip(u,sizes) for v in (x,b-x)]
+            ids = [j for j,v in enumerate(a) for _ in range(v)]
+            assert len(ids)==n
+            full = lin(zip(a,columns),m)
+            w = [minus(scale(n,columns[j]),full) for j in ids]
+            for k in range(1,n):
+                for subset in combinations(range(n),k):
+                    counts = Counter(ids[i] for i in subset)
+                    y = [n*counts[j]-k*a[j] for j in range(m)]
+                    z = tuple(map(sum,zip(*(w[i] for i in subset))))
+                    assert z == lin(zip(y,columns),m)
+                    assert dot(z,z) == m*dot(y,y)
+                    assert max(map(abs,z))**2 >= dot(y,y)
+                    if k <= n//2:
+                        if n<=m or 6*k<=m:
+                            assert all(2*k*v <= n for v in a)
+                            assert 2*sum(y[j] for j in counts) >= n*k
+                        else:
+                            assert 8*sum(48*abs(t)>=n for t in y) >= r
+                    stats["simultaneous subset identities"] += 1
+    # Exact one-sided fourth-moment check on small weighted sign sums.
+    for r in range(1,7):
+        for weights in product((-1,3,7),repeat=r):
+            V = dot(weights,weights)
+            vals = [dot(weights,s) for s in product((-1,1),repeat=r)]
+            assert sum(x**4 for x in vals) <= 3*V*V*len(vals)
+            assert 24*sum(x>0 and 2*x*x>=V for x in vals) >= len(vals)
+            stats["one-sided sign tails"] += 1
+
+
+def check_box_subsets():
+    # Work at scale t, with the removed sign vector oriented to -1.
+    # Odd and even sets have the same parity in all coordinates.
+    for t in range(4,102,2):
+        for k in range(2,t):
+            admissible = [b for b in range(-t,t+1) if abs((2*t-1)*b-k)<=2*t]
+            assert admissible == [0,1]
+            assert [b for b in admissible if (b-k)%2==0] == [k%2]
+            stats["box parity intervals"] += 1
+    # Enumerate small minimal sign lists up to column order. For the
+    # stronger tests also require minimality against arbitrary repetitions.
+    from itertools import combinations_with_replacement
+    for d, t in ((3,4),(4,6)):
+        neg = (-1,)*d
+        alphabet = list(product((-1,1),repeat=d))
+        target = (t//2,)*d
+        def add_all(rows):
+            return tuple(map(sum,zip(*rows)))
+        def inside(x):
+            return max(map(abs,x))<=t
+        for data in combinations_with_replacement(alphabet,t-1):
+            if add_all(data) != (1,)*d:
+                continue
+            if any(not any(add_all(sub)) for k in range(2,t,2)
+                   for sub in combinations(data,k)):
+                continue
+            S = [tuple(t-1 if x==1 else -t for x in col) for col in data]
+            assert add_all(S) == target
+            for k in range(2,t-1):
+                for sub in combinations(S,k):
+                    assert not inside(add_all(sub))
+                    stats["shifted proper subsets"] += 1
+            A = sorted(set(data+(neg,)))
+            if any(not any(add_all(sub)) for k in range(2,t,2)
+                   for sub in combinations_with_replacement(A,k)):
+                continue
+            S0 = sorted(set(S))
+            for k in range(1,t-1):
+                for sub in combinations_with_replacement(S0,k):
+                    z = add_all(sub)
+                    if k>=2:
+                        assert not inside(z)
+                    if k<=t-3:
+                        assert not inside(minus(target,z))
+                    stats["repeated box summands"] += 1
+            stats["sign lists for repeated tests"] += 1
+    # Exhaust all two-term tests on the entire box for one four-term
+    # sign relation. Adding a linear form cancels on every such test.
+    t = 4
+    S = [(-4,3,3),(3,-4,3),(3,3,-4)]
+    target = (2,2,2)
+    zero = (0,0,0)
+    def cost(x):
+        if x==zero or x in S:
+            return 0
+        return 2 if x==target else 1
+    a = [cost(tuple(-t*int(i==j) for j in range(3))) for i in range(3)]
+    denom = 2*t+dot(a,target)
+    def f(x):
+        return Q(t*cost(x)+dot(a,x),denom)
+    box = list(product(range(-t,t+1),repeat=3))
+    assert f(target)==1 and f(zero)==0 and sum(map(f,S))<1
+    assert all(f(tuple(-t*int(i==j) for j in range(3)))==0 for i in range(3))
+    for x in box:
+        other = minus(target,x)
+        if inside(other):
+            assert f(x)+f(other)==1
+        for y in box:
+            z = plus(x,y)
+            if inside(z):
+                assert cost(x)+cost(y)>=cost(z)
+                stats["box two-term tests"] += 1
+    assert stats["shifted proper subsets"] and stats["sign lists for repeated tests"]
+
+
 def main():
     checks = (check_entropy, check_delays, check_covers, check_intervals, check_quota,
               check_pairs, check_group, check_walk, check_splits, check_sparse,
@@ -9628,7 +9837,8 @@ def main():
               check_empirical_repair, check_period_knot_and_interlacing,
               check_clipped_assignment_profiles, check_grid_replacement, check_two_class_extractions,
               check_common_time_meshes, check_conditioned_nodal_payoff, check_flat_control_identity,
-              check_side_disclosure_lists, check_subtree_projection_return, check_schedule_cost_decay)
+              check_side_disclosure_lists, check_subtree_projection_return, check_schedule_cost_decay,
+              check_cyclic_intervals, check_box_subsets)
     for test in checks:
         test()
     for key, val in sorted(stats.items()):

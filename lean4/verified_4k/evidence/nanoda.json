@@ -1,0 +1,14 @@
+{
+  "export_file_path": "/root/lean4_work/SharpSteinitz_4k_run/evidence/proof.ndjson",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_to_stdout": true,
+  "print_success_message": true,
+  "num_threads": 4
+}

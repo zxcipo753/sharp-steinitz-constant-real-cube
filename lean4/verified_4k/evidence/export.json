@@ -1,0 +1,24 @@
+{
+  "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "lean_version": "4.35.0",
+  "bytes": 887176217,
+  "lines": 16517005,
+  "sha256": "585e55b456ebb81d2b15190ae0cd6612133d8ff8cfe6e9edb3f09d653d20e5ab",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verified_theorem_roots": 1635,
+  "decl_counts": {
+    "inductive": 1070,
+    "def": 12570,
+    "thm": 51019,
+    "axiom": 3,
+    "quot": 4,
+    "opaque": 53
+  },
+  "total_exported_decls": 64719,
+  "expected_expanded_decls": 66977,
+  "expr_count": 16026121
+}
