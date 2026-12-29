@@ -4,8 +4,9 @@ Qian Peng ([corresponding author](mailto:qianpeng@student.unimelb.edu.au)) and P
 
 December 24, 2026; expanded December 25, 2026
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 verification](lean4/VERIFICATION_SUMMARY.md)  
-[Archived paper on the dimension bound](https://doi.org/10.5281/zenodo.25580527) · Sections 15 and 16 are new to this manuscript.
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 proofs](#verification-and-use)
+
+[Archive and companion files](https://doi.org/10.5281/zenodo.25579107) · [Earlier paper on the dimension bound](https://doi.org/10.5281/zenodo.25580527)
 
 ## Uniform tracking and the cube constant
 
@@ -44,7 +45,9 @@ Deleting one term of a minimal zero-sum sign list and perturbing toward it gives
 
 ## Verification and use
 
-The paper gives analytic proofs throughout. A separate Lean 4 development establishes Theorem 1 and Corollary 2, including the bounds on the actual supremum and the arbitrary-total ordering statement. Theorems 10 and 11 and Corollary 12 are outside its scope. The manuscript builds independently of that development.
+The companion archive `SharpSteinitz-lean4-e2e-v201.tar.gz` contains Lean 4 proofs of all twelve numbered results. Its `SCOPE.md` matches the paper statements to the declarations. Theorem 10 treats intervals that cross the end of the order and gives the converse for every fixed positive lower constant. For Theorem 11 and Corollary 12, the Walsh construction proves the sign-matrix estimate used from Alon and Vũ, with ratio at least $(\sqrt d/64)^d$ for $d\ge 2$. The subadditivity tests allow repeated summands.
+
+The manuscript and the finite checks run independently of the Lean development.
 
 Run the following commands in this directory with Tectonic and Python 3 installed.
 

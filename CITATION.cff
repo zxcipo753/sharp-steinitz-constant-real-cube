@@ -1,6 +1,6 @@
 cff-version: "1.2.0"
 message: "If you use or cite this work, please use the metadata below."
-type: article
+type: software
 title: "The Steinitz Constant of the Real Cube Has Order √d"
 authors:
   - family-names: "Peng"
@@ -10,8 +10,7 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "2.0.0"
-doi: "10.5281/zenodo.25629537"
+version: "2.0.1"
 date-released: "2026-12-25"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/zxcipo753/sharp-steinitz-constant-real-cube"

@@ -2,7 +2,7 @@
   "title": "The Steinitz Constant of the Real Cube Has Order √d",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publication_date": "2026-12-25",
   "access_right": "open",
   "license": "CC-BY-4.0",
@@ -18,7 +18,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Every finite zero-sum family in [&minus;1,1]<sup>d</sup> can be ordered with all partial sums in [&minus;C&radic;d, C&radic;d]<sup>d</sup> for an absolute constant C, matching B&aacute;r&aacute;ny's lower bound in order. For arbitrary total v, we choose distinct times in (0,1) so that the sum by time t stays within C&radic;d of tv in maximum norm for all t &isin; [0,1]. A potential on nested subspaces controls all subdivisions in one finite game (Theorem 1 and Corollary 2).</p><p>For n vectors, one cyclic order gives error O(min{s, &radic;(s log(ed/s))}) from (k/n)v on every interval of k terms, where 0 &lt; k &lt; n and s = min{k, n&minus;k, d}. This is sharp even for arbitrary k-subsets: one zero-sum family witnesses sharpness for all k if n &le; e<sup>cd</sup>, and any fixed lower constant forces n &le; e<sup>Cd</sup> for such a family (Theorem 10). We also establish a universal comparison between short box subsums and the sign-cube Davenport constant, determining that the subadditivity test length for integer boxes is d<sup>d/2</sup> e<sup>O(d)</sup> (Theorem 11 and Corollary 12).</p><p>A companion Lean 4 development verifies Theorem 1 and Corollary 2 (including the actual real-cube Steinitz constant supremum and arbitrary-total ordering); Theorems 10 and 11 and Corollary 12 are proved analytically with companion Python diagnostic suites.</p>",
+  "description": "Every finite zero-sum family of vectors in [−1, 1]^d admits an order in which every partial sum has maximum norm at most C√d for an absolute constant C. This matches Bárány’s lower bound in order. For an arbitrary total v, we assign distinct times in (0, 1) so that the sum by time t stays within C√d of tv in maximum norm for all t in [0, 1].\n\nFor n vectors, one order controls every cyclic interval of k positions. Its sum differs from (k/n)v by at most C min{s, √(s log(ed/s))} in maximum norm, where k ranges from 1 to n − 1 and s = min{k, n − k, d}. A single zero-sum family attains the matching lower bound for all subsets of every size when n ≤ exp(γd). Conversely, any fixed positive lower constant forces n ≤ exp(O(d)).\n\nWe compare the length needed to find a subsum in the unit cube with the Davenport constant of the sign cube. The subadditivity test length for integer boxes is d^(d/2) exp(O(d)), with repeated summands allowed.\n\nThe companion archive SharpSteinitz-lean4-e2e-v201.tar.gz contains Lean 4 proofs of all twelve numbered results, including the cyclic interval, box subsum and subadditivity bounds. It also proves the sign-matrix estimate used in the two numerical lower bounds.",
   "keywords": [
     "Steinitz constant",
     "real cube",

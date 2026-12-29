@@ -1,12 +1,12 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1.1in,top=1.02in,bottom=1.08in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
-\usepackage{xcolor,microtype,fancyhdr,tikz}
-\definecolor{ink}{HTML}{173E55}
-\definecolor{sea}{HTML}{00605C}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+\usepackage{xcolor,microtype,fancyhdr}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
  pdftitle={The Steinitz Constant of the Real Cube Has Order √d},
- pdfauthor={Qian Peng and Peiwei Wu},bookmarksnumbered=true]{hyperref}
+ pdfauthor={Qian Peng and Peiwei Wu},bookmarksnumbered=true}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape The Steinitz constant for the real cube}
@@ -1523,21 +1523,21 @@ and last periods. These decisions are compatible at all cuts.
 
 \begin{center}
 \begin{tikzpicture}[x=2.35cm,y=1cm,font=\small]
-\fill[ink!9] (0,0) rectangle (1,.46);
-\fill[sea!14] (1,0) rectangle (2,.46);
-\fill[ink!9] (2,0) rectangle (3,.46);
-\fill[sea!14] (3,0) rectangle (4,.46);
-\draw[ink] (0,0) rectangle (4,.46);
-\foreach \i in {1,2,3}{\draw[ink] (\i,0)--(\i,.46);}
+\fill[black!9] (0,0) rectangle (1,.46);
+\fill[black!14] (1,0) rectangle (2,.46);
+\fill[black!9] (2,0) rectangle (3,.46);
+\fill[black!14] (3,0) rectangle (4,.46);
+\draw[black] (0,0) rectangle (4,.46);
+\foreach \i in {1,2,3}{\draw[black] (\i,0)--(\i,.46);}
 \foreach \i in {1,2,3,4}{\node at (\i-.5,.23) {$I_{\i}$};}
-\fill[ink!9] (0,1.1) rectangle (4,1.56);
-\fill[sea!22] (1.5,1.1) rectangle (2.5,1.56);
-\draw[ink] (0,1.1) rectangle (4,1.56);
-\foreach \i in {.5,1.5,2.5,3.5}{\draw[ink] (\i,1.1)--(\i,1.56);}
+\fill[black!9] (0,1.1) rectangle (4,1.56);
+\fill[black!22] (1.5,1.1) rectangle (2.5,1.56);
+\draw[black] (0,1.1) rectangle (4,1.56);
+\foreach \i in {.5,1.5,2.5,3.5}{\draw[black] (\i,1.1)--(\i,1.56);}
 \foreach \i in {1,2,3}{\node at (\i,1.33) {$B_{\i}$};}
-\draw[sea,->,thick] (1.9,1.04)--(1.53,.54);
-\draw[sea,->,thick] (2.1,1.04)--(2.47,.54);
-\draw[ink,densely dashed] (2,1.07)--(2,-.13);
+\draw[black,->,thick] (1.9,1.04)--(1.53,.54);
+\draw[black,->,thick] (2.1,1.04)--(2.47,.54);
+\draw[black,densely dashed] (2,1.07)--(2,-.13);
 \node[below] at (2,-.09) {$t_2$};
 \node[anchor=east] at (-.07,1.33) {Pieces};
 \node[anchor=east] at (-.07,.23) {Periods};
@@ -4079,14 +4079,14 @@ constant $c$ gives $(c\sqrt d)^d\le t-2$.
 \clearpage
 \section*{Formalization and finite checks}
 \paragraph{Formalization.}
-The Lean~4 development proves Theorem~\ref{thm:main} and
-Corollary~\ref{cor:sharp} without additional mathematical hypotheses.
-It treats real coordinates, indexed repetitions and all finite
-lengths in the tracking theorem. The lower bound for the supremum
-uses one family in each dimension, of length
-$2^{\lfloor\log_2(d+1)\rfloor}$. Theorems~\ref{thm:intervals} and~\ref{thm:box} and
-Corollary~\ref{cor:arity} are proved analytically in
-Sections~\ref{sec:intervals}--\ref{sec:box} and lie outside that formalization.
+The companion archive \texttt{SharpSteinitz-lean4-e2e-v201.tar.gz}
+contains Lean~4 proofs of all twelve numbered results, including
+Theorems~\ref{thm:intervals} and~\ref{thm:box} and Corollary~\ref{cor:arity}.
+For both lower bounds in Section~\ref{sec:box}, the \texttt{Walsh} modules
+and \texttt{SignKernel} prove the sign-matrix estimate we use from
+Alon and V\~u~\cite[Proposition~3.4.3]{AV}. The construction gives a
+kernel coordinate ratio of at least $(\sqrt d/64)^d$ for every $d\ge2$.
+The finite checks in \texttt{verify.py} are independent of the Lean proofs.
 
 \paragraph{Finite checks.}
 The script \texttt{verify.py} runs 140 diagnostic suites. Selected
@@ -4137,7 +4137,7 @@ the full game or certify the limiting argument, the induction over
 arbitrary depth or the asymptotic bounds.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}
@@ -4213,7 +4213,7 @@ S.~Dash, R.~Fukasawa and O.~G\"unl\"uk,
 Math. Program. Ser.~A \textbf{132} (2012), nos.~1--2, 125--151.
 
 \bibitem{Euclid}
-\doi{10.83295/c5sq-ukt2}{The Euclidean Steinitz--Bergstr\"om theorem},
+OpenAI, \doi{10.83295/c5sq-ukt2}{The Euclidean Steinitz--Bergstr\"om theorem},
 preprint (2026).
 
 \bibitem{GS}
