@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: "The Steinitz Constant of the Real Cube Has Order √d"
+  description: "Given real-cube vector families in [-1, 1]^d, SharpSteinitz declares Theorem 1 uniform tracking <= C sqrt(d), Corollary 2 real-cube Steinitz bounds c sqrt(d) <= S(l_infty^d) <= C sqrt(d) (2C sqrt(d) arbitrary-total), Theorem 10 simultaneous cyclic-interval orderings (arbitrary n with |L| <= exp(gamma d) and all subset sizes for n <= exp(gamma d)), Theorem 11 bounds for the real-cube subset threshold tau(d) in [(c sqrt(d))^d, (C sqrt(d))^d] with D({-1, 1}^d) - 1 <= tau(d), an explicit Alon-Vu 1/64 sign-kernel ratio for d >= 2, and Corollary 12 integer-box [-N, N]^d cap Z^d counterexamples passing all subadditivity tests through floor((c sqrt(d))^d) while failing a longer sum-r test (the unnumbered sufficiency converse through tau(d) is outside this comparator interface)."
+  url: https://github.com/zxcipo753/sharp-steinitz-constant-real-cube
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author: Qian Peng
+  contact: qianpeng@student.unimelb.edu.au
+  license: MIT
+  license_note: "MIT covers this Lean 4 repository branch; Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) covers the companion Zenodo preprint and bundled upstream main.tex."
+
+classification:
+  arxiv: [math.CO, math.MG, math.FA]
+  msc2020: ["52A40", "46B15", "11B75"]
+
+sources:
+  - type: paper
+    title: "The Steinitz Constant of the Real Cube Has Order √d"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25752226"
+    location: "Zenodo v2.0.1, 24 December 2026 (expanded 25 December 2026)"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Concept DOI 10.5281/zenodo.25579107; version deposit doi:10.5281/zenodo.25752226 (v2.0.1). Upstream manuscript main.tex at repository https://github.com/zxcipo753/sharp-steinitz-constant-real-cube commit 8eaaf47a175a663bceb401b156711ccf0d3bfb25. This Palomar submission branch packages standalone SharpSteinitzChallenge.lean alongside SharpSteinitz/ and SharpSteinitzSolution.lean in this repository."
+  - type: paper
+    title: "A sublinear Steinitz bound for the real cube"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25534641"
+    location: "Zenodo preprint, December 2026"
+    relationship: background
+    note: "Earlier preprint establishing an O(sqrt(d) log^{3/2}(ed)) cyclic-interval upper bound via interval signing and multiplicity scheduling; removed the logarithmic factor here."
+  - type: paper
+    title: "On series of signed vectors and their rearrangements"
+    authors: [Wojciech Banaszczyk]
+    id: "doi:10.1002/rsa.20373"
+    location: "Random Structures & Algorithms 40(3), 2012"
+    relationship: background
+    note: "Banaszczyk (1990) subdivision and Dash-Fukasawa-Gunluk adaptation provide the additive transference framework, distinct from Banaszczyk (2012) signed-series background."
+  - type: paper
+    title: "Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable hypergraphs"
+    authors: [Noga Alon, Van H. Vu]
+    id: "doi:10.1006/jcta.1997.2780"
+    location: "Journal of Combinatorial Theory, Series A 79, 1997"
+    relationship: background
+    note: "Alon and Vu (1997, Prop. 3.4.3) matrix kernel ratio theorem; this development proves an explicit c = 1/64 constant valid for all d >= 2 (sign_kernel_ratio_explicit)."
+  - type: paper
+    title: "On the Power of Linear Dependencies"
+    authors: [Imre Bárány]
+    id: "doi:10.1007/978-3-540-85221-6_1"
+    location: "Building Bridges, Bolyai Soc. Math. Stud. 19 (2008), pp. 31-45, §3"
+    relationship: background
+    note: "Deleted-row Sylvester Hadamard lower construction and O(sqrt(d)) real-cube Steinitz conjecture (§3)."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: "Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting."
+
+review:
+  status: agent-reviewed
+  notes: "Compiled and checked on Linux Lean 4.35.0 via lake --wfail build, lake comparator comparator.json, and con-ron --verified, alongside an independent editorial pre-audit against the cited manuscript and formalization metadata contract prior to remote branch publication."
+
+scope:
+  included: "17 targets representing 11 of 12 numbered results, including variants and supporting estimates: SharpSteinitz.thm_tracking and SharpSteinitz.tracking_supremum (Theorem 1), SharpSteinitz.sharp_all_lengths, SharpSteinitz.cor_sharp_constant, and SharpSteinitz.cor_sharp_orders (Corollary 2), SharpSteinitz.cube_lower_witness and SharpSteinitz.thm_lower_bound (Section 3 Hadamard lower bound), SharpSteinitz.lem_game_affine (Lemma 3), SharpSteinitz.prop_local (Proposition 5), SharpSteinitz.lem_assign (Lemma 6), SharpSteinitz.lem_support_sublist (Lemma 7), SharpSteinitz.lem_extract (Lemma 8), SharpSteinitz.prop_prior_uniform (Proposition 9), SharpSteinitz.thm_intervals (Theorem 10), SharpSteinitz.thm_box (Theorem 11), SharpSteinitz.sign_kernel_ratio_explicit (explicit 1/64 Alon-Vu Prop. 3.4.3 kernel ratio for d >= 2), and SharpSteinitz.cor_arity (Corollary 12). Helper definitions, recursive termination helpers, and 22 numeral AtLeastTwo instances (plus 1 local instance) live in SharpSteinitzChallenge.lean."
+  conventions: "Constants are existential and non-optimal: C > 0 in Theorem 1; (c, C) in Corollary 2 and Theorem 11; (c, C, gamma) and (forall eta > 0 exists K) in Theorem 10; (c, d0) in Corollary 12; and explicit 1/64 for d >= 2 in sign_kernel_ratio_explicit. In Theorem 10, the subset-collection lower bound holds for arbitrary n >= 1 with |L| <= exp(gamma d), whereas the all-sizes lower bound holds when n <= exp(gamma d). In sign_kernel_ratio_explicit, j1 != j2 is implied for ratio > 1 and by nonzero sign-column non-annihilation for <= 1 though not written as an explicit hypothesis in the binder. Theorem 11 (thm_box) bounds the real-cube subset threshold tau(d) (boxTau d) and signDavenport d - 1 <= boxTau d; Corollary 12 (cor_arity) exhibits integer-box [-N, N]^d cap Z^d counterexamples above floor((c sqrt(d))^d). SharpSteinitzChallenge.lean uses self-contained definitions with Mathlib imports and sorry-stubbed target statements; full proofs live in SharpSteinitz/ and SharpSteinitzSolution.lean."
+  excluded: "Lemma 4 (differentiability, gradient computation, second-order remainder, and both coordinate-law-change bounds) is omitted from Challenge targets (proved in SharpSteinitz/). Unnumbered manuscript arguments and remarks not separately exported include the midpoint converse, fixed-length/arbitrary-total cyclic profiles, sign-only matrix comparisons, the Proposition 5 rescaling remark, and the general sufficiency converse of integer-box subadditivity tests through tau(d); in Lemma 7, the explicit oscillation recipe and zero-mask clause are omitted and candidate marks outside F are realized sequentially; in lower bounds, m/(2 sqrt(m-1)) and common half-size variants are not stated separately."
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+known_gaps:
+  - "SharpSteinitzChallenge declares 17 targets representing 11 of 12 numbered results; Lemma 4 (differentiability, gradient, remainder, and law-change bounds) stays in SharpSteinitz/ / SharpSteinitzSolution."
+  - "Corollary 12 proves only the counterexample direction above floor((c sqrt(d))^d) on [-N, N]^d cap Z^d; general sufficiency through the real-cube parameter tau(d) is an unnumbered manuscript argument outside this Comparator interface."
+  - "Existential constants (C, c, gamma, K, d0) are non-optimal and separate across theorems; sign_kernel_ratio_explicit proves explicit 1/64 for d >= 2 without writing j1 != j2 explicitly in its binder."

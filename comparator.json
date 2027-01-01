@@ -1,0 +1,28 @@
+{
+  "challenge_module": "SharpSteinitzChallenge",
+  "solution_module": "SharpSteinitzSolution",
+  "theorem_names": [
+    "SharpSteinitz.thm_tracking",
+    "SharpSteinitz.tracking_supremum",
+    "SharpSteinitz.sharp_all_lengths",
+    "SharpSteinitz.cor_sharp_constant",
+    "SharpSteinitz.cor_sharp_orders",
+    "SharpSteinitz.cube_lower_witness",
+    "SharpSteinitz.thm_lower_bound",
+    "SharpSteinitz.lem_game_affine",
+    "SharpSteinitz.prop_local",
+    "SharpSteinitz.lem_assign",
+    "SharpSteinitz.lem_support_sublist",
+    "SharpSteinitz.lem_extract",
+    "SharpSteinitz.prop_prior_uniform",
+    "SharpSteinitz.thm_intervals",
+    "SharpSteinitz.thm_box",
+    "SharpSteinitz.sign_kernel_ratio_explicit",
+    "SharpSteinitz.cor_arity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
